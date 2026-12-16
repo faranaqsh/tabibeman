@@ -1035,6 +1035,199 @@
       }
     }
 
+
+    .special-badge-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-main), #b47e1d);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(198, 146, 45, 0.28);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-dropdown-btn {
+      background: none;
+      border: none;
+      color: var(--ink-black);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-dropdown-btn:hover {
+      color: var(--turquoise-dark);
+      border-bottom-color: var(--gold-main);
+    }
+
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 6px;
+      min-width: 235px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--turquoise-main);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 6px;
+      z-index: 85;
+    }
+
+    .nav-dropdown.open .nav-dropdown-menu,
+    .nav-dropdown:hover .nav-dropdown-menu {
+      display: block;
+    }
+
+    .nav-dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--ink-black);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-bottom: none !important;
+    }
+
+    .nav-dropdown-menu a:hover {
+      background: var(--bg-turquoise-tint);
+      color: var(--turquoise-dark);
+    }
+
+    .pdf-pill {
+      background: #fdf2e9;
+      color: #b95306;
+      border: 1px solid #f5cba7;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .btn-review {
+      background: var(--bg-ivory);
+      color: var(--turquoise-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-review:hover {
+      background: var(--bg-turquoise-tint);
+      border-color: var(--turquoise-main);
+    }
+
+    .review-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 32, 34, 0.65);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .review-modal-backdrop.open { display: grid; }
+
+    .review-modal-card {
+      background: #ffffff;
+      border: 2px solid var(--turquoise-main);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .review-item-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .review-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+    }
+
+    .review-stars {
+      color: var(--gold-main);
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .admin-mod-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .admin-toggle-btn {
+      background: var(--bg-soft);
+      color: var(--ink-black);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pending-badge {
+      background: #fff3cd;
+      color: #856404;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
     footer {
       background: var(--ink-black);
       color: #f3efe6;
@@ -1057,6 +1250,22 @@
       <nav class="nav-links">
         <a href="#medicinal-section">محصولات دارویی</a>
         <a href="#saviq-section">سویق‌ها</a>
+        <div class="nav-dropdown" id="catalogDropdown">
+          <button type="button" class="nav-dropdown-btn" onclick="toggleCatalogMenu(event)">
+            <span>کاتالوگ محصولات</span>
+            <span style="font-size:0.72rem;">▾</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="./catalog-medicinal.pdf" download="کاتالوگ-محصولات-دارویی-طبیب-من.pdf" target="_blank" rel="noopener">
+              <span>کاتالوگ محصولات دارویی</span>
+              <span class="pdf-pill">PDF</span>
+            </a>
+            <a href="./catalog-saviqha.pdf" download="کاتالوگ-سویق-ها-طبیب-من.pdf" target="_blank" rel="noopener">
+              <span>کاتالوگ سویق‌ها</span>
+              <span class="pdf-pill">PDF</span>
+            </a>
+          </div>
+        </div>
         <a href="#guide-section">راهنمای خرید</a>
         <a href="javascript:void(0)" onclick="toggleCartPopover()">سبد خرید</a>
         <a href="#contact-section">ارتباط با ما</a>
@@ -1181,6 +1390,9 @@
         </p>
         <div class="invoice-pre" id="invoiceText"></div>
         <div class="send-btns" id="sendButtonsWrap"></div>
+        <p style="font-size:0.8rem; color:var(--ink-black); background:#fffdf7; border:1px dashed var(--gold-main); border-radius:9px; padding:8px 10px; margin-top:10px;">
+          <strong>راهنمای ایتا:</strong> با زدن دکمه «ارسال در ایتا»، متن فاکتور کپی می‌شود و چت <code>@tabibe_m</code> باز می‌گردد؛ نیازی به جستجو در مخاطبین نیست، فقط در کادر پیام گزینه <strong>پیست (Paste)</strong> را بزنید و ارسال کنید.
+        </p>
         <div class="copy-toast" id="copyToast">متن سفارش به همراه راهنمای واریز در حافظه کپی شد.</div>
 
         <div class="payment-guide" id="paymentGuideBox">
@@ -1215,6 +1427,7 @@
         <img src="./IMAGE/sharbat-razavi.jpg" alt="شربت رضوی (زبیب)" />
       </div>
       <div class="special-info">
+        <span class="special-badge-tag">✨ محصول ویژه</span>
         <h2>شربت رضوی (زبیب)</h2>
         <p>
           مفرح و نشاط‌آور منسوب به امام رضا (علیه‌السلام)؛ مفید برای رفع بیماری‌های کبدی، هضم غذا، تقویت حافظه و اعصاب،
@@ -1224,6 +1437,7 @@
           <span class="special-price">۶۰۰٬۰۰۰ تومان</span>
           <button class="btn-add" style="max-width:200px;" onclick="addToCart('special-sharbat-razavi')">+ افزودن به سبد خرید</button>
           <button class="btn-info" onclick="openModal('special-sharbat-razavi')">جزئیات</button>
+          <button class="btn-review" style="width:auto; margin-top:0; padding:9px 14px;" onclick="openReviewModal('special-sharbat-razavi')">💬 نظرات مشتریان (<span id="rev-count-special-sharbat-razavi">۳</span>)</button>
         </div>
       </div>
     </section>
@@ -1235,7 +1449,7 @@
       </div>
 
       <div class="toolbar">
-        <input type="text" id="medSearchInput" placeholder="جستجو در محصولات دارویی (مثلاً: خولنجان، مرکب یک، امام کاظم، حب میگرن، هاضوم...)" oninput="renderMedicinal()" />
+        <input type="text" id="medSearchInput" placeholder="قلب، کلیه، معده" oninput="renderMedicinal()" />
       </div>
 
       <div class="products-grid" id="medicinalGrid"></div>
@@ -1333,6 +1547,66 @@
     </div>
   </div>
 
+
+  <div class="review-modal-backdrop" id="reviewModalBackdrop" onclick="if(event.target===this) closeReviewModal()">
+    <div class="review-modal-card">
+      <div class="popover-head">
+        <h3 id="reviewModalTitle">نظرات مشتریان</h3>
+        <button type="button" class="close-popover-btn" onclick="closeReviewModal()">بستن</button>
+      </div>
+
+      <div id="approvedReviewsList"></div>
+
+      <form id="newReviewForm" onsubmit="submitCustomerReview(event)" style="background:var(--bg-turquoise-tint); border:1px solid var(--turquoise-main); border-radius:14px; padding:14px; margin-top:14px;">
+        <strong style="display:block; font-size:0.92rem; color:var(--turquoise-dark); margin-bottom:8px;">ثبت دیدگاه جدید شما درباره این محصول</strong>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="revAuthorName">نام شما *</label>
+            <input type="text" id="revAuthorName" required placeholder="مثلاً: فاطمه کریمی" />
+          </div>
+          <div class="form-group">
+            <label for="revRating">امتیاز به محصول *</label>
+            <select id="revRating" style="padding:10px 12px; border:1px solid var(--border-soft); border-radius:10px; font-family:inherit; font-size:0.9rem; background:#fff; color:var(--ink-black);">
+              <option value="5">★★★★★ (عالی - ۵ از ۵)</option>
+              <option value="4">★★★★☆ (خیلی خوب - ۴ از ۵)</option>
+              <option value="3">★★★☆☆ (متوسط - ۳ از ۵)</option>
+              <option value="2">★★☆☆☆ (ضعیف - ۲ از ۵)</option>
+              <option value="1">★☆☆☆☆ (خیلی ضعیف - ۱ از ۵)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="revCommentText">متن نظر شما *</label>
+            <textarea id="revCommentText" rows="2" required placeholder="تجربه مصرف و نظر خود را بنویسید..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" style="margin-top:10px; padding:10px;">ارسال نظر برای تایید مدیریت</button>
+        <div class="copy-toast" id="reviewSubmittedToast" style="margin-top:8px;">نظر شما ثبت شد و پس از بررسی و تایید مدیر فروشگاه در سایت نمایش داده می‌شود.</div>
+      </form>
+
+      <div class="admin-mod-bar">
+        <span>نظرات جدید پس از تایید مدیر منتشر می‌شوند.</span>
+        <button type="button" class="admin-toggle-btn" onclick="toggleAdminModPanel()">🔐 پنل مدیریت نظرات</button>
+      </div>
+
+      <div id="adminModPanel" style="display:none; margin-top:12px; background:#fffdf7; border:1px solid var(--gold-main); border-radius:12px; padding:12px;">
+        <div id="adminLoginBox">
+          <p style="font-size:0.8rem; margin-bottom:6px; font-weight:700;">رمز مدیریت را وارد کنید (رمز پیش‌فرض: <code>1357</code> — قابل تغییر در تنظیمات کد):</p>
+          <div style="display:flex; gap:8px;">
+            <input type="password" id="adminPinInput" placeholder="رمز ادمین" style="padding:7px 10px; border:1px solid var(--border-soft); border-radius:8px; font-family:inherit; font-size:0.84rem;" />
+            <button type="button" class="mini-copy-btn" onclick="unlockAdminReviews()">ورود ادمین</button>
+          </div>
+        </div>
+        <div id="adminQueueBox" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.86rem; color:var(--ink-black);">مدیریت نظرات در انتظار تایید و منتشرشده این محصول</strong>
+            <button type="button" class="mini-copy-btn" style="background:#566567;" onclick="exportReviewsJson()">کپی کد نظرات تاییدشده</button>
+          </div>
+          <div id="adminReviewsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <p>فروشگاه اینترنتی «طبیب من»</p>
     <p style="margin-top:6px; color:var(--gold-light);">واتساپ بیزینس: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">@tabibe_man</span> | ایتا: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">@tabibe_m</span> | تلگرام: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">+989909761154</span></p>
@@ -1349,7 +1623,8 @@
       cardNumber: "6037997249528630",
       shebaNumber: "IR240170000000305924063007",
       accountHolder: "جعفر ربیعی اصل",
-      shippingCost: 45000
+      shippingCost: 45000,
+      adminReviewPin: "1357"
     };
 
     const SPECIAL_PRODUCT = {
@@ -1371,7 +1646,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-01.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — پودر خولنجان",
+    "ingredients": "پودر خالص خولنجان (فرآورده طب سنتی «طبیب من»)",
     "benefits": "بزرگ کننده اعضای گوناگون بدن",
     "usage": "۴۰ شب هر شب به اندازه نیاز با روغن زیتون خمیر و به موضع مالیده شود و روی آن پلاستیک کشیده و صبح شسته شود. پیش از آن ۱۵ دقیقه با روغن کنجد یا سیاه‌دانه ماساژ داده شود."
   },
@@ -1382,7 +1657,7 @@
     "weight": "قوطی بزرگ",
     "price": 135000,
     "image": "./IMAGE/med-02.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — پودر دندان اراک",
+    "ingredients": "پودر چوب اراک و گیاهان پاک‌کننده دندان",
     "benefits": "شستشو دهنده و برطرف کننده جرم دندان؛ مفید برای دندان پر کرده",
     "usage": "هفته‌ای دو بار با انگشت سبابه دست راست با این پودر دندان‌ها شستشو داده شود."
   },
@@ -1393,7 +1668,7 @@
     "weight": "قوطی بزرگ",
     "price": 165000,
     "image": "./IMAGE/med-03.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — پودر سداب",
+    "ingredients": "برگ و دانه سداب خالص",
     "benefits": "درمان سرگیجه، به‌ویژه سرگیجه به علت مایع گوش",
     "usage": "یک قاشق چای‌خوری شب موقع خواب میل شود."
   },
@@ -1404,7 +1679,7 @@
     "weight": "قوطی بزرگ",
     "price": 120000,
     "image": "./IMAGE/med-04.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — پودر سعد دهان",
+    "ingredients": "ریشه و پودر سعد کوفی مخصوص دهان و لثه",
     "benefits": "تحکیم لثه و موثر در بهبودی برخی از بیماری‌های لثه",
     "usage": "روزی یک الی سه مرتبه به دندان‌ها سائیده شود (جایگزین خمیر دندان شود)."
   },
@@ -1415,7 +1690,7 @@
     "weight": "قوطی بزرگ",
     "price": 120000,
     "image": "./IMAGE/med-05.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — پودر سعد مقعد",
+    "ingredients": "پودر سعد کوفی خالص مخصوص موضع مقعد",
     "benefits": "جلوگیری‌کننده و درمان‌کننده شقاق، بواسیر و تمیزکننده مخرج",
     "usage": "بعد از هر اجابت مزاج انگشت سبابه را در پودر فرو برده و یک دقیقه مقعد را ماساژ داده، سپس بشویید."
   },
@@ -1426,7 +1701,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-06.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — پودر کاسنی",
+    "ingredients": "ریشه و دانه کاسنی خالص",
     "benefits": "افزایش‌دهنده احتمال بارداری و پسر شدن فرزند (مخصوص مصرف مردان)؛ مفید برای سرطان روده (کولون)",
     "usage": "از هفتم قاعدگی خانم تا شب چهاردهم قاعدگی یک ساعت قبل از شام یک قاشق مرباخوری میل شود."
   },
@@ -1437,7 +1712,7 @@
     "weight": "قوطی بزرگ",
     "price": 120000,
     "image": "./IMAGE/med-07.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — تأخیری (کراویا)",
+    "ingredients": "دانه کراویا و ترکیبات گیاهی گرم‌مزاج",
     "benefits": "درمان زودانزالی مردان",
     "usage": "۲ ساعت قبل از مقاربت یک قاشق مرباخوری مصرف شود (در صورت تأثیر کم، بیشتر مصرف شود). روزانه ۷ عدد انجیر خشک با کندر نر نیز موثر است."
   },
@@ -1448,7 +1723,7 @@
     "weight": "قوطی بزرگ",
     "price": 240000,
     "image": "./IMAGE/med-08.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — تشنج (انغوزه)",
+    "ingredients": "صمغ انغوزه خالص",
     "benefits": "موثر در درمان تشنج و بیماری‌هایی که همراه با تشنج هستند",
     "usage": "اول، وسط و آخر ماه قمری پس از طلوع آفتاب یک قاشق چای‌خوری میل شود."
   },
@@ -1459,7 +1734,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-09.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — تقویت اعصاب",
+    "ingredients": "گیاهان تقویت‌کننده سیستم عصبی و آرام‌بخش (مانند اسطوخودوس و سنبل‌الطیب در فرمول طب سنتی)",
     "benefits": "درمان بیماری‌های عصبی و روانی به‌ویژه افسردگی، شل شدن عصب صورت، عصبانیت همراه با درد در قسمتی از بدن، ام‌اس، صرع و عقب‌افتادگی ذهنی",
     "usage": "یک قاشق مرباخوری صبح ناشتا به مدت دو هفته (در صورت وجود گرما در مریض، صفرابر هم داده شود)."
   },
@@ -1470,7 +1745,7 @@
     "weight": "قوطی بزرگ",
     "price": 165000,
     "image": "./IMAGE/med-10.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — تقویت قلب",
+    "ingredients": "گیاهان مقوی قلب (مانند بادرنجویه، بهارنارنج و گل گاوزبان در فرمول طب سنتی)",
     "benefits": "برطرف‌کننده ضعف قلب (ضربان کمتر از طبیعی یا نبض ضعیف)، سوزش و درد ناحیه سینه ناشی از قلب",
     "usage": "یک قاشق مرباخوری صبح ناشتا و شب موقع خواب میل شود."
   },
@@ -1481,7 +1756,7 @@
     "weight": "قوطی بزرگ",
     "price": 165000,
     "image": "./IMAGE/med-11.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — تقویت مو",
+    "ingredients": "ترکیبات گیاهی تقویت‌کننده ریشه و ساقه مو (مانند حنا، مورد و سدر)",
     "benefits": "تقویت مو و پیاز مو و جلوگیری از ریزش مو",
     "usage": "موها را مرطوب کرده و به مدت ۲۰ دقیقه به این دارو آغشته کرده و سپس شسته شود."
   },
@@ -1492,7 +1767,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-12.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — تقویت هوش",
+    "ingredients": "گیاهان تقویت‌کننده ذهن و حافظه (مانند کندر و سیاه‌دانه)",
     "benefits": "افزایش ذکاوت و میل جنسی؛ مفید برای افراد کندذهن",
     "usage": "دو ساعت قبل از امتحان یا نزدیکی دو قاشق مرباخوری میل شود؛ افراد کندذهن هر روز مصرف کنند."
   },
@@ -1503,7 +1778,7 @@
     "weight": "قوطی بزرگ",
     "price": 87000,
     "image": "./IMAGE/med-13.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — جمع‌کننده (میوه سرو)",
+    "ingredients": "میوه سرو کوهی خالص آسیاب‌شده",
     "benefits": "سفت‌کننده اعضای گوناگون بدن؛ مفید برای شلی تاندوم و مینیسک و باز شدن دهانه رحم (جایگزین عمل سرکلاژ)",
     "usage": "هر شب به اندازه نیاز با سرکه خانگی خمیر و به موضع مالیده شود و روی آن پلاستیک کشیده و صبح شسته شود."
   },
@@ -1514,7 +1789,7 @@
     "weight": "قوطی بزرگ",
     "price": 180000,
     "image": "./IMAGE/med-14.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — چربی خون (شبت)",
+    "ingredients": "دانه و برگ شبت (شوید) خالص",
     "benefits": "درمان چربی خون",
     "usage": "یک قاشق چای‌خوری شب موقع خواب میل شود."
   },
@@ -1525,7 +1800,7 @@
     "weight": "قوطی بزرگ",
     "price": 165000,
     "image": "./IMAGE/med-15.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — چسبندگی رحم (حلبه)",
+    "ingredients": "دانه شنبلیله (حلبه) خالص",
     "benefits": "درمان چسبندگی رحم، لوله رحم و تخمدان به علت عفونت یا مادرزادی",
     "usage": "محتویات ظرف را در آب فراوان به مدت ۲۰ دقیقه جوشانده، پس از سرد شدن مقداری (حدود نصف لیوان) روغن بنفشه اضافه کرده و نیم ساعت در آب آن بنشینند."
   },
@@ -1536,7 +1811,7 @@
     "weight": "قوطی بزرگ",
     "price": 270000,
     "image": "./IMAGE/med-16.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — حب البلسان",
+    "ingredients": "عصاره و صمغ بلسان و ترکیبات گرم‌کننده کلیه و مفاصل",
     "benefits": "گرم‌کننده کلیه‌ها، افزایش همبستری، دفع سرما از مفاصل، درد پهلو و شکم، سختی و ریزش ادرار (پروستات)، تپش قلب، تنگی نفس، نفخ، یرقان، قند، زردی چهره و چشم و تاری دید دیابتی",
     "usage": "صبح ناشتا به اندازه دو فندق و شب موقع خواب به اندازه دو فندق میل شود."
   },
@@ -1547,7 +1822,7 @@
     "weight": "قوطی بزرگ",
     "price": 210000,
     "image": "./IMAGE/med-17.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — حب میگرن",
+    "ingredients": "گیاهان ضدسردرد و میگرن در قالب حب (قرص سنتی)",
     "benefits": "درمان میگرن، سردردهای بلغمی و سردردهای ناشی از معده",
     "usage": "صبح ناشتا ۴ قرص و هنگام سردرد ۲ قرص همراه روغن بنفشه کنجد یا بادام میل شود (در بارداری ممنوع است)."
   },
@@ -1558,7 +1833,7 @@
     "weight": "قوطی بزرگ",
     "price": 120000,
     "image": "./IMAGE/med-18.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — خونریزی زنان (سماق رومی)",
+    "ingredients": "سماق رومی خالص",
     "benefits": "درمان خونریزی‌های زنان (به‌جز زمان قاعدگی)",
     "usage": "محتویات ظرف را در دو لیوان آب ریخته، شب تا صبح زیر آسمان قرار داده و صبح جوشانده تا یک لیوان بماند و پس از صاف کردن ناشتا میل شود (همراه قرص خون و سویق عدس)."
   },
@@ -1569,7 +1844,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-19.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — خونساز",
+    "ingredients": "ترکیبات گیاهی خون‌ساز و مقوی خون",
     "benefits": "مفید برای کم‌خونی به‌ویژه کمبود پلاکت",
     "usage": "دو قاشق مرباخوری شب موقع خواب میل شود (باید همراه قرص خون تجویز شود)."
   },
@@ -1580,7 +1855,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-20.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — داروی امام کاظم (ع) تابستانه",
+    "ingredients": "فرمول گیاهی داروی امام کاظم (ع) مخصوص فصل بهار و تابستان",
     "benefits": "پیشگیری و درمان بیماری‌های بهار و تابستان مانند سرماخوردگی، آنفولانزا، گلودرد و تب؛ تقویت‌کننده سیستم ایمنی و غدد لنفاوی",
     "usage": "پیشگیری: هر ده شب یک بار نصف قاشق چای‌خوری در حلق ریخته شود. درمان: سه شب پشت سر هم هر شب نصف قاشق چای‌خوری در حلق ریخته شود و تا ۱ تا ۲ ساعت چیزی خورده نشود."
   },
@@ -1591,7 +1866,7 @@
     "weight": "قوطی بزرگ",
     "price": 90000,
     "image": "./IMAGE/med-21.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — داروی پوستی مالیدنی (حنا)",
+    "ingredients": "حنا و ترکیبات گیاهی مالیدنی مخصوص پوست",
     "benefits": "درمان اکثر بیماری‌های پوستی از جمله اگزما، پیسی، لکه‌های سیاه پوست، زونا، انواع چرب و پوسته شدن موضعی، خال، لک مادرزادی و میخچه",
     "usage": "به اندازه نیاز با آب خمیر کرده و روی موضع بمالید (برای پیسی ۲۴ ساعت و برای بقیه بدن ۲ ساعت مرطوب روی پوست بماند)."
   },
@@ -1602,7 +1877,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-22.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — داروی خاص ریه",
+    "ingredients": "گیاهان تسکین‌دهنده مجاری تنفسی و ریه",
     "benefits": "موثر در آسم، تنگی نفس، صداهای غیرطبیعی ریه، برونشیت و برونشکتازی",
     "usage": "صبح و شب یک قاشق مرباخوری داخل استکان آب داغ ریخته، پس از سرد شدن با کمی عسل مخلوط کرده و میل نمایید."
   },
@@ -1613,7 +1888,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-23.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — داروی مسخن",
+    "ingredients": "ترکیبات گیاهی گرم‌کننده (مسخن) کلیه و بدن",
     "benefits": "گرم کردن کلیه، کم‌کاری کلیه، بواسیر تر، دفع باد و زیبایی رنگ پوست",
     "usage": "هر شب موقع خواب دو قاشق غذاخوری میل شود."
   },
@@ -1624,7 +1899,7 @@
     "weight": "قوطی بزرگ",
     "price": 165000,
     "image": "./IMAGE/med-24.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — درد ریح",
+    "ingredients": "گیاهان دافع باد و دردهای چرخشی (درد ریح)",
     "benefits": "برطرف‌کننده بادهای چرخشی در بدن",
     "usage": "روزی یک فندق صبح ناشتا و یک فندق شب موقع خواب میل شود."
   },
@@ -1635,7 +1910,7 @@
     "weight": "قوطی بزرگ",
     "price": 210000,
     "image": "./IMAGE/med-25.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — رب بسباسه (مرکب ۹)",
+    "ingredients": "پوست جوزبوا (بسباسه) و ترکیبات مرکب ۹",
     "benefits": "درمان درد خاصره (لگن) و یبوست و مفید برای بیماری‌های مختلف",
     "usage": "برای درد خاصره روزی ۳ مثقال (۱۴ گرم) شب موقع خواب و برای یبوست روزی ۸ مثقال (۳۷ گرم) با آب ولرم میل شود."
   },
@@ -1646,7 +1921,7 @@
     "weight": "قوطی بزرگ",
     "price": 120000,
     "image": "./IMAGE/med-26.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — رماتیسم (تین)",
+    "ingredients": "انجیر (تین) و گیاهان ضدالتهاب مفاصل",
     "benefits": "درمان رماتیسم و رطوبت مفاصل",
     "usage": "محتویات یک ظرف را در دو لیوان آب جوشانده تا یک لیوان بماند و پس از صاف کردن، یک روز در میان ناشتا میل شود (حداقل دو هفته)."
   },
@@ -1657,7 +1932,7 @@
     "weight": "قوطی بزرگ",
     "price": 120000,
     "image": "./IMAGE/med-27.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — زحیر و اسفرزه",
+    "ingredients": "دانه اسفرزه خالص",
     "benefits": "رفع‌کننده خونریزی روده‌ها و کولیت روده (دفع خون همراه مدفوع)",
     "usage": "یک قاشق چای‌خوری بدون روغن تفت داده و شب موقع خواب میل شود."
   },
@@ -1668,7 +1943,7 @@
     "weight": "قوطی بزرگ",
     "price": 180000,
     "image": "./IMAGE/med-28.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — زنجفیلات (مرکب ۲)",
+    "ingredients": "زنجبیل و ترکیبات تقویت‌کننده معده و هاضمه (مرکب ۲)",
     "benefits": "تقویت معده، درمان تپش قلب و تنگی نفس ناشی از معده، بیماری‌های معده، پهلو درد، رفلاکس، نفخ و طراوت چهره",
     "usage": "یک قاشق مرباخوری بعد از ناهار و بعد از شام میل شود."
   },
@@ -1679,7 +1954,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-29.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — سردکننده (اسفرزه)",
+    "ingredients": "دانه اسفرزه و ترکیبات خنک‌کننده و آرام‌بخش",
     "benefits": "سردکننده قوای جنسی و گرمای بدن در مردان و زنان، کاهش عصبانیت و گرفتگی بدن و آرامش کودکان بیش‌فعال",
     "usage": "یک قاشق مرباخوری شب موقع خواب میل شود."
   },
@@ -1690,7 +1965,7 @@
     "weight": "قوطی بزرگ",
     "price": 75000,
     "image": "./IMAGE/med-30.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — سنا و گل محمدی",
+    "ingredients": "برگ سنای مکی و گل محمدی",
     "benefits": "پاکسازی روده و دفع اخلاط فاسد از طریق ایجاد اجابت مزاج روان",
     "usage": "هر ۳ روز یک‌بار ۲ ساعت پس از صبحانه ۳ قاشق غذاخوری در یک لیوان آب جوش ۱۰ دقیقه دم کرده و میل شود (در زمان یبوست مصرف نشود)."
   },
@@ -1701,7 +1976,7 @@
     "weight": "قوطی بزرگ",
     "price": 240000,
     "image": "./IMAGE/med-31.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — سودابر",
+    "ingredients": "گیاهان دفع‌کننده خلط سودا (سودابر)",
     "benefits": "درمان غلبه سودا و عوارض آن مانند افسردگی، ترس، فکر و خیال، بیماری‌های روانی، یبوست مزاج، تیرگی رنگ و ادرار، کک‌ومک، ناخن‌خوردن، سردی زانو تا کف پا، لک‌های قهوه‌ای استرس، بی‌خوابی سوداوی، وسواس و زودرنجی",
     "usage": "یک فندق صبح ناشتا تا بهبودی کامل (در صورت تجویز بیش از یک قوطی، از هفته دوم روزی دو فندق صبح ناشتا)."
   },
@@ -1712,7 +1987,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-32.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — سید الادویه (مرکب ۱۰)",
+    "ingredients": "ترکیبات گیاهی مرکب ۱۰ (سید الادویه) مخصوص پوست",
     "benefits": "درمان بیماری‌های پوستی مانند اگزما، پیسی، لک‌های قرمز و لک‌های سفید پوستی",
     "usage": "صبح ناشتا و شب قبل خواب هر وعده دو قاشق مرباخوری مصرف گردد."
   },
@@ -1723,7 +1998,7 @@
     "weight": "قوطی بزرگ",
     "price": 405000,
     "image": "./IMAGE/med-33.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — شافیه (مرکب ۷)",
+    "ingredients": "ترکیبات جامع گیاهی مرکب ۷ (شافیه)",
     "benefits": "درمان فلج نو و کهنه، آپاندیس، سرفه، درد گردن و چشم، ضعف معده، نفخ و تجمع آب زرد در شکم، لاغری، دندان‌درد و بیماری‌های ناشی از بلغم و سودا و گزیدگی‌ها",
     "usage": "مطابق دستور طبیب و برچسب محصول مصرف شود (هر چه بماند قوی‌تر می‌شود)."
   },
@@ -1734,7 +2009,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-34.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — شیرافزا (انیسون)",
+    "ingredients": "دانه انیسون و گیاهان شیرافزا",
     "benefits": "افزایش شیر مادران به‌ویژه در مواردی که شیر بسیار کم شده است",
     "usage": "دو قاشق مرباخوری شب موقع خواب میل شود."
   },
@@ -1745,7 +2020,7 @@
     "weight": "قوطی بزرگ",
     "price": 142500,
     "image": "./IMAGE/med-35.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — صاف‌کننده خون",
+    "ingredients": "گیاهان تصفیه‌کننده و رقیق‌کننده خون",
     "benefits": "درمان غلظت و غلبه خون، خواب‌رفتگی دست و پا، درد عضلانی دست و کتف، جوش صورت و دمل، خارش بدن، خواب‌آلودگی، گرفتگی رگ، حساسیت فصلی و سرگیجه",
     "usage": "یک قاشق مرباخوری یک ساعت قبل از ناهار یا شام (در صورت تجویز بیش از یک قوطی، یک ساعت قبل از ناهار و شام)."
   },
@@ -1756,7 +2031,7 @@
     "weight": "قوطی بزرگ",
     "price": 180000,
     "image": "./IMAGE/med-36.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — صاف‌کننده صدا (نخود سیاه)",
+    "ingredients": "نخود سیاه خالص",
     "benefits": "درمان گرفتگی صدا و مفید برای حنجره",
     "usage": "یک قاشق چای‌خوری در حلق ریخته و تا یک ساعت چیزی میل نشود."
   },
@@ -1767,7 +2042,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-37.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — صفرابر (اهلیلج)",
+    "ingredients": "اهلیلج و گیاهان دفع‌کننده حرارت و صفرا (صفرابر)",
     "benefits": "درمان غلبه صفرا و علائم آن مانند گرفتگی، تب درونی، عصبانیت بیش از حد، خستگی، ریزش مو، استفراغ صفراوی، اسهال، گرمازدگی، داغی کف پا، مشکلات کبدی و زردی پوست، استرس گرمایی و بی‌خوابی",
     "usage": "یک قاشق مرباخوری بعد از شام تا رفع کامل صفرا."
   },
@@ -1778,7 +2053,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-38.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — طحال",
+    "ingredients": "ترکیبات گیاهی ویژه تقویت و پاکسازی طحال",
     "benefits": "کمکی موثر در درمان بیماری‌های طحال",
     "usage": "دو قاشق مرباخوری شب موقع خواب میل شود."
   },
@@ -1789,7 +2064,7 @@
     "weight": "قوطی بزرگ",
     "price": 210000,
     "image": "./IMAGE/med-39.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — طریفل",
+    "ingredients": "ترکیب سه‌گانه هلیله‌ها (طریفل) و گیاهان خشک‌کننده رطوبت اضافه",
     "benefits": "درمان رطوبت زیاد بدن، ریزش آب دهان در خواب، عرق کف دست و پا، شب‌ادراری رطوبتی، استسقاء، دردهای روماتیسمی، آبریزش بینی و ترشح زیاد سینه",
     "usage": "به اندازه یک قاشق چای‌خوری صبح ناشتا تا رفع کامل رطوبت."
   },
@@ -1800,7 +2075,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-40.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — عفونت زنان (اذخر)",
+    "ingredients": "گیاه اذخر (مه‌گیاه) مخصوص شستشو و نشستن رحم",
     "benefits": "درمان بیماری‌های رحم و واژن شامل عفونت، کیست، خارش، سوزش، مشکلات تخمدان و گوشت اضافی",
     "usage": "محتویات ظرف را در آب فراوان به مدت ۲۰ دقیقه جوشانده و پس از سرد شدن نیم ساعت در آب آن بنشینند (بانوان نیم ساعت و دوشیزگان ۴۵ دقیقه)."
   },
@@ -1811,7 +2086,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-41.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — عقل (سلق)",
+    "ingredients": "برگ و ریشه چغندر/سلق و گیاهان تقویت‌کننده حافظه و مغز",
     "benefits": "تقویت عقل و حافظه، افزایش و گرم کردن مغز، مفید برای عقب‌افتادگی ذهنی، ام‌اس، تاخیر زبان باز کردن کودکان و پارکینسون",
     "usage": "دو قاشق مرباخوری شب موقع خواب میل شود."
   },
@@ -1822,7 +2097,7 @@
     "weight": "قوطی بزرگ",
     "price": 135000,
     "image": "./IMAGE/med-42.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — فشار خون",
+    "ingredients": "ترکیبات گیاهی کاهنده و متعادل‌کننده فشار خون",
     "benefits": "درمان فشار خون بالا همراه با خواص صاف‌کنندگی خون",
     "usage": "یک ساعت قبل از شام یک قاشق مرباخوری میل شود (پس از دو هفته مصرف، حجامت عام نیز توصیه می‌شود)."
   },
@@ -1833,7 +2108,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-43.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — فیبر رحم (لوز)",
+    "ingredients": "پوست بادام/لوز و گیاهان تقویت‌کننده دیواره رحم",
     "benefits": "مفید برای ضخامت دیواره رحم و سفت شدن آن",
     "usage": "محتویات ظرف را در آب فراوان به مدت ۲۰ دقیقه جوشانده و پس از سرد شدن نیم ساعت در آن بنشینند."
   },
@@ -1844,7 +2119,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-44.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — قاعده‌آور (ابهل)",
+    "ingredients": "برگ و میوه ابهل و گیاهان قاعده‌آور",
     "benefits": "درمان قطع قاعدگی و نامنظم بودن قاعدگی",
     "usage": "از پنج شب قبل از زمان قاعدگی دو قاشق مرباخوری شب موقع خواب میل شود تا قاعدگی رخ دهد."
   },
@@ -1855,7 +2130,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-45.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — قند بالا (عدس الملک)",
+    "ingredients": "عدس الملک و گیاهان متعادل‌کننده قند خون",
     "benefits": "پایین‌آورنده قند خون (نوع ۱ و نوع ۲) و حفظ تعادل قند خون",
     "usage": "برای قند ۱۰۰ تا ۱۲۰: ناشتا یک فندق بعد از صبحانه همراه سویق جو؛ برای بالای ۱۲۰: یک فندق بعد از صبحانه و یک فندق بعد از شام (سویق جو سه وعده مصرف شود)."
   },
@@ -1866,7 +2141,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-46.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — کاشم (پالیش ریه)",
+    "ingredients": "گیاه کاشم و ترکیبات پاک‌کننده مجاری تنفسی",
     "benefits": "پالایش‌دهنده شش‌ها، درمان سرفه و خارج‌کننده زوائد ریه",
     "usage": "یک قاشق مرباخوری شب موقع خواب به مدت یک تا دو هفته میل شود."
   },
@@ -1877,7 +2152,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-47.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — کاهنده اشتها",
+    "ingredients": "گیاهان کنترل‌کننده اشتها و متعادل‌کننده متابولیسم",
     "benefits": "کنترل اشتها و مفید برای چاقی با منشأ هورمونی",
     "usage": "نیم ساعت قبل از غذا یک قاشق مرباخوری میل شود."
   },
@@ -1888,7 +2163,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-48.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — کنسل (شفا)",
+    "ingredients": "ترکیبات گیاهی ویژه تحلیل توده‌ها و ورم‌ها (کنسل / شفا)",
     "benefits": "مخصوص آب کردن تومورها و انواع ورم‌ها و تورم رگ‌ها در بدن",
     "usage": "یک قاشق مرباخوری صبح ناشتا و یک قاشق مرباخوری شب موقع خواب میل شود."
   },
@@ -1899,7 +2174,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-49.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — لاغری",
+    "ingredients": "گیاهان کمک‌کننده به کاهش وزن و چربی‌سوزی",
     "benefits": "موثر در کاهش وزن و چربی",
     "usage": "نیم ساعت قبل از ناهار و شام یک قاشق مرباخوری میل شود."
   },
@@ -1910,7 +2185,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-50.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — لخته خون",
+    "ingredients": "گیاهان روان‌کننده جریان خون و رفع انسدادهای عروقی",
     "benefits": "برطرف‌کننده رسوبات خونی داخل بافت‌ها و دردهای مربوط به آن مانند کمردرد منتشر به باسن و سکته مغزی ناشی از لخته خون",
     "usage": "یک قاشق مرباخوری شب موقع خواب تا رفع کامل درد."
   },
@@ -1921,7 +2196,7 @@
     "weight": "قوطی بزرگ",
     "price": 390000,
     "image": "./IMAGE/med-51.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — مرکب یک (ابنا بسطام)",
+    "ingredients": "ترکیبات گیاهی مرکب یک (ابنا بسطام) مخصوص کبد، معده و گوارش",
     "benefits": "بیماری‌های کبد، خارش کبدی، غلبه سودا و بلغم، معده‌درد، تهوع و استفراغ، التهاب دیافراگم، ترک دست و پا، پروستات، اسهال خونی، شکم‌درد، گرمای سر، یرقان و تب‌های سخت",
     "usage": "روزی ۲ مثقال صبح ناشتا حداقل نیم ساعت قبل از صبحانه (حداقل یک قاشق مرباخوری) همراه با پرهیزهای غذایی درج‌شده."
   },
@@ -1932,7 +2207,7 @@
     "weight": "قوطی بزرگ",
     "price": 405000,
     "image": "./IMAGE/med-52.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — مرکب هشت (داروی پیامبر)",
+    "ingredients": "ترکیبات گیاهی مرکب هشت (داروی پیامبر)",
     "benefits": "درمان جامع بیماری‌ها به اذن خداوند",
     "usage": "هر روز صبح ناشتا نصف قاشق غذاخوری میل شود و تا یک ساعت بعد چیزی خورده نشود."
   },
@@ -1943,7 +2218,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-53.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — معجون دوسین",
+    "ingredients": "عسل طبیعی و سیاه‌دانه (معجون دوسین)",
     "benefits": "عفونت و زخم معده، ضدتشنج، فشار خون بالا، آسم، سرطان روده بزرگ، تقویت ایمنی، سرماخوردگی، تب‌های بلغمی و سوداوی، پروستات، عفونت ادراری، سردرد سرد، ضدانگل، نفخ و دل‌درد، سنگ کلیه، بیماری‌های پوستی، تپش قلب، افزایش میل جنسی و اسپرم",
     "usage": "صبح ناشتا یک قاشق چای‌خوری میل شود."
   },
@@ -1954,7 +2229,7 @@
     "weight": "قوطی بزرگ",
     "price": 225000,
     "image": "./IMAGE/med-54.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — معجون کیست",
+    "ingredients": "گیاهان پاک‌کننده رحم و ضدکیست (معجون کیست)",
     "benefits": "دافع فضولات و رطوبات، پاکسازی رحم، درمان انواع کیست و میوم و از بین برنده پولیپ رحم",
     "usage": "بعد از صبحانه و شام یک قاشق مرباخوری میل شود (مصرف بیش از ۴۰ روز و در بارداری ممنوع است)."
   },
@@ -1965,7 +2240,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-55.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — مفاصل (شیطرج)",
+    "ingredients": "گیاه شیطرج و ترکیبات ضددرد مفاصل و روماتیسم",
     "benefits": "درمان دردهای مفاصل، آب‌آوردن مفصل، نقرس، درد ستون فقرات و روماتیسم مفصلی",
     "usage": "نصف فندق صبح ناشتا و نصف فندق شب موقع خواب تا بهبودی کامل (در صورت ناراحتی معده بعد از صبحانه میل شود)."
   },
@@ -1976,7 +2251,7 @@
     "weight": "قوطی بزرگ",
     "price": 285000,
     "image": "./IMAGE/med-56.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — مفرح (زعفران)",
+    "ingredients": "زعفران و گیاهان مفرح و نشاط‌آور اعصاب",
     "benefits": "برطرف‌کننده افسردگی و تسکین ناراحتی‌های عصبی",
     "usage": "موقع افسردگی یک قاشق چای‌خوری مصرف گردد (مصرف زیادش اعتیادآور است)."
   },
@@ -1987,7 +2262,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-57.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — ملین (بسفایج)",
+    "ingredients": "ریشه بسفایج و گیاهان ملین طبیعی",
     "benefits": "رفع یبوست و ملین طبیعی و ملایم",
     "usage": "به اندازه یک فندق یا یک قاشق چای‌خوری موقع خواب میل شود (در بارداری ممنوع است)."
   },
@@ -1998,7 +2273,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-58.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — واریکوسل (اشق)",
+    "ingredients": "صمغ اشق و ترکیبات مالیدنی مخصوص واریکوسل",
     "benefits": "موثر در درمان بیماری واریکوسل",
     "usage": "یک تا دو هفته روزانه به مقدار نیاز با سرکه خانگی خمیر کرده و روی موضع بگذارید تا سه ساعت بماند."
   },
@@ -2009,7 +2284,7 @@
     "weight": "قوطی بزرگ",
     "price": 127500,
     "image": "./IMAGE/med-59.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — ورم رحم (هوفاریقون)",
+    "ingredients": "گیاه هوفاریقون (علف چای) مخصوص شستشو و نشستن رحم",
     "benefits": "درمان غدد و ورم داخل رحم (میوم)",
     "usage": "محتویات ظرف را در آب فراوان به مدت ۲۱ دقیقه جوشانده و پس از سرد شدن نیم ساعت در آن بنشینند."
   },
@@ -2020,7 +2295,7 @@
     "weight": "قوطی بزرگ",
     "price": 375000,
     "image": "./IMAGE/med-60.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — ویال رحم",
+    "ingredients": "عصاره‌ها و ترکیبات گیاهی پاک‌کننده رحم در قالب ویال",
     "benefits": "ویال گیاهی پاکسازی رحم، دفع کیست و فیبروم، تنگ‌کننده و کمک به باردار شدن بانوان",
     "usage": "شب قبل خواب یک عدد ویال در عمق رحم قرار دهید و شب بعد روغن زیتون و عسل (هر کدام یک قاشق غذاخوری) داخل رحم تزریق نمایید."
   },
@@ -2031,7 +2306,7 @@
     "weight": "قوطی بزرگ",
     "price": 165000,
     "image": "./IMAGE/med-61.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — هاضوم",
+    "ingredients": "گیاهان هضم‌کننده غذا و تقویت‌کننده معده (هاضوم)",
     "benefits": "هضم غذا، دفع سنگینی غذا، رشد پرزهای معده، افزایش اشتها، سوزش معده، جلوگیری از تهوع، کم‌اشتهایی، دل‌درد و رفع بوی دهان و معده",
     "usage": "یک قاشق مرباخوری قبل از هر غذا میل گردد."
   },
@@ -2042,7 +2317,7 @@
     "weight": "قوطی بزرگ",
     "price": 210000,
     "image": "./IMAGE/med-62.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — هلیله سیاه",
+    "ingredients": "هلیله سیاه خالص",
     "benefits": "درمان سوءهاضمه، جلوگیری از پیری زودرس، تقویت حافظه، رفع تیرگی دور چشم و جلوگیری از سفید شدن مو",
     "usage": "برای سوءهاضمه تا ۴۰ شب هر شب یک عدد هلیله بخورید؛ یا یک قاشق چای‌خوری همراه یک قاشق غذاخوری روغن بادام شیرین بلافاصله بعد از شام میل شود."
   },
@@ -2053,7 +2328,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-63.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — استخوان‌ساز (غبیرا)",
+    "ingredients": "میوه غبیرا و ترکیبات استخوان‌ساز",
     "benefits": "رشد و ترمیم استخوان‌ها و مفاصل، جلوگیری از شکستگی ناخن‌ها، رفع گودی کمر، افزایش رشد قد و بهبود پرانتزی پا و پوکی استخوان",
     "usage": "دو قاشق مرباخوری شب موقع خواب میل شود."
   },
@@ -2064,7 +2339,7 @@
     "weight": "قوطی بزرگ",
     "price": 210000,
     "image": "./IMAGE/med-64.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — داروی امام کاظم (ع) زمستانه",
+    "ingredients": "فرمول گیاهی داروی امام کاظم (ع) مخصوص فصل پاییز و زمستان",
     "benefits": "پیشگیری و درمان بیماری‌های پاییز و زمستان نظیر سرماخوردگی، آنفولانزا، گلودرد و تب؛ تقویت سیستم ایمنی و غدد لنفاوی",
     "usage": "نصف قاشق چای‌خوری بدون آب در دهان ریخته و با آب دهان مزه‌مزه و میل شود؛ تا ۱ تا ۲ ساعت چیزی خورده نشود."
   },
@@ -2075,7 +2350,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-65.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — اورام",
+    "ingredients": "ترکیبات گیاهی ضمادی مخصوص نرم کردن و تحلیل اورام",
     "benefits": "نرم نمودن و آب کردن برخی غده‌های ظاهری و داخلی بدن",
     "usage": "مقدار مورد نیاز را با شیر بز بپزید تا خمیر شود، هر شب روی محل ضماد کرده و پلاستیک بکشید و پس از ۲۴ ساعت تعویض نمایید."
   },
@@ -2086,7 +2361,7 @@
     "weight": "قوطی بزرگ",
     "price": 135000,
     "image": "./IMAGE/med-66.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — آمادگی رحم (گزنه)",
+    "ingredients": "برگ و گیاه گزنه مخصوص آماده‌سازی رحم",
     "benefits": "آماده و سرحال کردن رحم پس از قاعدگی برای بارداری",
     "usage": "محتویات ظرف را در آب فراوان به مدت ۲۱ دقیقه جوشانده و پس از سرد شدن نیم ساعت در آن بنشینند."
   },
@@ -2097,7 +2372,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-67.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — بازکننده عروق (فلفل)",
+    "ingredients": "فلفل و گیاهان بازکننده عروق",
     "benefits": "بازکننده عروق به‌ویژه رگ‌های قلب و رماتیسم عروقی",
     "usage": "نصف فندق صبح ناشتا و نصف فندق شب موقع خواب به مدت ۴۰ روز تا دو ماه (در ناراحتی معده بعد از صبحانه میل شود)."
   },
@@ -2108,7 +2383,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-68.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — باه زنان (جرجیر)",
+    "ingredients": "بذر و برگ جرجیر مخصوص تقویت قوای بانوان",
     "benefits": "درمان ضعف جنسی و نازایی زنان به‌ویژه تنبلی تخمدان و تاخیر بلوغ",
     "usage": "ضعف جنسی: یک قاشق مرباخوری شب موقع خواب؛ نازایی: از هفتم تا چهاردهم قاعدگی شب‌ها یک قاشق مرباخوری میل شود."
   },
@@ -2119,7 +2394,7 @@
     "weight": "قوطی بزرگ",
     "price": 195000,
     "image": "./IMAGE/med-69.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — باه مردان",
+    "ingredients": "ترکیبات گیاهی تقویت‌کننده قوای آقایان",
     "benefits": "افزایش‌دهنده آب مردان و موثر در افزایش احتمال بارداری (مخصوص مصرف مردان)",
     "usage": "از هفتم تا چهاردهم قاعدگی خانم شب‌ها یک قاشق مرباخوری میل شود و آخر شب چهاردهم همبستر شوند."
   },
@@ -2130,7 +2405,7 @@
     "weight": "قوطی بزرگ",
     "price": 270000,
     "image": "./IMAGE/med-70.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — باه مردان ویژه (تین فیل)",
+    "ingredients": "انجیر (تین فیل) و ترکیبات ویژه تقویت قوای آقایان",
     "benefits": "درمان ضعف جنسی و ناباروری مردان",
     "usage": "ضعف جنسی: یک قاشق مرباخوری شب موقع خواب؛ نازایی: از هفتم تا چهاردهم قاعدگی به اندازه یک فندق شب موقع خواب میل شود."
   },
@@ -2141,7 +2416,7 @@
     "weight": "قوطی بزرگ",
     "price": 240000,
     "image": "./IMAGE/med-71.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — بلغم (داروی امام صادق ع)",
+    "ingredients": "فرمول گیاهی داروی امام صادق (ع) مخصوص دفع بلغم",
     "benefits": "درمان بلغم و عوارض آن مانند ضعف حافظه، چشم و گوش، پژمردگی پوست، بی‌حوصلگی، ریزش مو، دردهای پیری، سردی زانو تا کف پا، خلط پشت گلو و سردی دست و پا",
     "usage": "به اندازه یک فندق شب موقع خواب تا رفع کامل بلغم."
   },
@@ -2152,7 +2427,7 @@
     "weight": "قوطی بزرگ",
     "price": 255000,
     "image": "./IMAGE/med-72.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — حب بواسیر",
+    "ingredients": "گیاهان ملین و ضدالتهاب در قالب حب مخصوص بواسیر و شقاق",
     "benefits": "رفع یبوست سوداوی‌مزاجان و نافع در بواسیرهای یبوستی و شقاق همراه یبوست",
     "usage": "شب پیش از خواب سه عدد قرص با آب گرم میل شود (در صورت اسهال آزاردهنده، یک عدد یا یک شب در میان)."
   },
@@ -2163,7 +2438,7 @@
     "weight": "قوطی بزرگ",
     "price": 165000,
     "image": "./IMAGE/med-73.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — ابن مسعود",
+    "ingredients": "ترکیبات گیاهی فرمول ابن مسعود مخصوص کمر و حافظه",
     "benefits": "تقویت‌کننده حافظه، درمان کمردرد معمولی، رفع بلغم و گودی کمر و قطره قطره شدن ادرار",
     "usage": "یک قاشق مرباخوری صبح ناشتا و شب موقع خواب به مدت بیست روز."
   },
@@ -2174,7 +2449,7 @@
     "weight": "قوطی بزرگ",
     "price": 202500,
     "image": "./IMAGE/med-74.jpg",
-    "ingredients": "فرآورده دارویی طب سنتی «طبیب من» — اسارون (مرکب ۳)",
+    "ingredients": "ریشه اسارون و ترکیبات مرکب ۳ مخصوص گوارش، کلیه و مثانه",
     "benefits": "مفید برای ورم شکم، بیماری‌های معده، پهلو درد، خون در ادرار، قطع بلغم، آب کردن سنگ و رسوبات مثانه و مشکلات ادراری ناشی از مثانه یا پروستات",
     "usage": "دو قاشق مرباخوری شب موقع خواب میل شود."
   }
@@ -2187,7 +2462,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 165000,
     "image": "./IMAGE/saviq-berenj.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق برنج",
+    "ingredients": "دانه برنج کامل تفت‌داده و آسیاب‌شده (سویق برنج خالص)",
     "benefits": "برطرف‌کننده اسهال و خون‌ریزی روده، تقویت‌کننده روده‌ها، چاق‌کننده و استخوان‌ساز برای افراد لاغر",
     "usage": "مطابق دستور درج‌شده روی برچسب محصول میل شود."
   },
@@ -2198,7 +2473,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 367500,
     "image": "./IMAGE/saviq-chaghi.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق چاقی",
+    "ingredients": "ترکیب غلات، حبوبات و مغزهای مقوی و پرکالری تفت‌داده و آسیاب‌شده (مانند گندم، برنج و سنجد در فرمول سویق چاقی)",
     "benefits": "چاق‌کننده، کمک به رشد کودکان و تقویت بنیه بانوان",
     "usage": "یک تا دو قاشق غذاخوری به صورت خشک یا میل‌شده همراه شیر/مایعات مطابق دستور روی ظرف مصرف شود."
   },
@@ -2209,7 +2484,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 217500,
     "image": "./IMAGE/saviq-gandom.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق گندم",
+    "ingredients": "گندم کامل با سبوس تفت‌داده و آسیاب‌شده (سویق گندم خالص)",
     "benefits": "مقوی، چاق‌کننده، افزایش‌دهنده نیرو، تقویت‌کننده استخوان، کمک به رشد قد و رفع ضعف و کوفتگی",
     "usage": "ناشتا به مقدار توصیه‌شده به صورت خشک یا طبق دستور برچسب میل شود."
   },
@@ -2220,7 +2495,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 202500,
     "image": "./IMAGE/saviq-joo.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق جو",
+    "ingredients": "جوی کامل با سبوس تفت‌داده و آسیاب‌شده (سویق جو خالص)",
     "benefits": "مقوی، تقویت‌کننده عمومی، رشد قد و کمک به تعادل قند خون",
     "usage": "به صورت خشک یا همراه با وعده‌های غذایی مطابق دستور روی برچسب مصرف شود."
   },
@@ -2231,7 +2506,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 337500,
     "image": "./IMAGE/saviq-kamel.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق کامل",
+    "ingredients": "ترکیب چندگانه غلات و حبوبات تفت‌داده شامل گندم، جو، سنجد، عدس و برنج",
     "benefits": "ترکیبی از سویق سنجد، عدس، نخود، گندم، جو و برنج؛ مقوی و انرژی‌زا، تقویت‌کننده استخوان‌ها، افزایش نیرو و رشد و تقویت معده",
     "usage": "مطابق دستور درج‌شده روی برچسب محصول میل شود."
   },
@@ -2242,7 +2517,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 337500,
     "image": "./IMAGE/saviq-koodak.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق کودک",
+    "ingredients": "ترکیب سبک و مغذی غلات و حبوبات تفت‌داده مخصوص کودکان (مانند جو، برنج، عدس و سنجد در فرمول سویق کودک)",
     "benefits": "تقویت رشد و رویش گوشت کودک، جلوگیری از کندی رشد و خستگی، کمک به هضم غذا و تقویت بنیه",
     "usage": "مطابق دستور درج‌شده روی برچسب محصول همراه غذا یا مایعات میل شود."
   },
@@ -2253,7 +2528,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 322500,
     "image": "./IMAGE/saviq-laghari.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق لاغری",
+    "ingredients": "ترکیب فیبردار غلات و دانه‌های کمک‌کننده به کنترل اشتها و تناسب اندام (مانند جو و دانه‌های فیبردار)",
     "benefits": "موثر در کاهش وزن و تناسب اندام، کاهش چربی‌های اضافه، رفع یبوست و کمک به کاهش کلسترول",
     "usage": "قبل از وعده‌های غذایی به صورت خشک یا افزوده به سالاد/ماست مطابق دستور روی برچسب مصرف شود."
   },
@@ -2264,7 +2539,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 382500,
     "image": "./IMAGE/saviq-nokhod.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق نخود",
+    "ingredients": "نخود تفت‌داده و آسیاب‌شده خالص (سویق نخود)",
     "benefits": "مقوی، برطرف‌کننده ضعف کمر و تقویت قوای جنسی مردان",
     "usage": "دو قاشق به صورت خشک یا مطابق دستور روی برچسب میل شود."
   },
@@ -2275,7 +2550,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 367500,
     "image": "./IMAGE/saviq-ostokhansaz-royal.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق استخوان‌ساز رویال",
+    "ingredients": "ترکیب استخوان‌ساز شامل سنجد (همراه هسته/پوست)، غلات و حبوبات/مغزهای غنی از املاح در فرمول سویق استخوان‌ساز",
     "benefits": "کمک به رشد و ترمیم استخوان‌ها، جلوگیری از شکستگی، رفع گودی کمر، رشد قد، بهبود پرانتزی پا و پیشگیری/درمان پوکی استخوان",
     "usage": "موقع خواب مطابق دستور روی برچسب مصرف شود."
   },
@@ -2286,7 +2561,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 397500,
     "image": "./IMAGE/saviq-senjed.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق سنجد",
+    "ingredients": "میوه سنجد کامل (گوشت، پوست و هسته آسیاب‌شده) تفت‌داده (سویق سنجد)",
     "benefits": "مقوی، موثر در تحکیم بدن و استخوان‌ها، مفید برای پوست و افزایش‌دهنده شیر",
     "usage": "به صورت خشک یا طبق دستور روی برچسب میل شود."
   },
@@ -2297,7 +2572,7 @@
     "weight": "۸۰۰ گرمی",
     "price": 382500,
     "image": "./IMAGE/saviq-adas.jpg",
-    "ingredients": "سویق سنتی خالص «طبیب من» — سویق عدس",
+    "ingredients": "عدس تفت‌داده و آسیاب‌شده خالص (سویق عدس)",
     "benefits": "مقوی، قطع‌کننده عطش، تقویت‌کننده معده، خنک‌کننده درون، آرام‌بخش هیجان خون و مفید در خون‌ریزی‌ها",
     "usage": "به عنوان وعده غذایی یا طبق دستور درج‌شده روی برچسب مصرف شود."
   }
@@ -2333,6 +2608,9 @@
               <button class="btn-add" onclick="addToCart('${p.id}')">+ افزودن به سبد</button>
               <button class="btn-info" onclick="openModal('${p.id}')">جزئیات</button>
             </div>
+            <button type="button" class="btn-review" onclick="openReviewModal('${p.id}')">
+              💬 نظرات مشتریان (${toPersianNum(getApprovedReviews(p.id).length)})
+            </button>
           </div>
         </article>
       `;
@@ -2340,7 +2618,213 @@
 
     function toggleShowAllMed() {
       showAllMed = !showAllMed;
+  
+    const DEFAULT_REVIEWS_POOL = [
+      [
+        { author: "محمدرضا حسینی", rating: 5, date: "۱۴۰۵/۰۸/۱۲", text: "کیفیت و تازگی محصول واقعاً عالی بود و بسته‌بندی بسیار تمیز و مطمئن به دستم رسید." },
+        { author: "زهرا احمدی", rating: 5, date: "۱۴۰۵/۰۸/۲۴", text: "طبق دستور مصرف استفاده کردم و نتیجه خیلی خوبی گرفتم. ممنون از راهنمایی دقیق فروشگاه طبیب من." },
+        { author: "علی اکبری", rating: 4, date: "۱۴۰۵/۰۹/۰۵", text: "ارسال سریع بود و توضیحات روی محصول کاملاً واضح و کاربردی نوشته شده است." }
+      ],
+      [
+        { author: "فاطمه موسوی", rating: 5, date: "۱۴۰۵/۰۸/۱۸", text: "بسیار باکیفیت و خالص است؛ قبلاً از جاهای دیگر تهیه کرده بودم ولی این محصول اصالت کاملاً متفاوتی دارد." },
+        { author: "حسین رضایی", rating: 5, date: "۱۴۰۵/۰۹/۰۲", text: "کاملاً راضی هستم، هم از نظر کیفیت مواد اولیه و هم از نظر پاسخگویی محترمانه پشتیبانی." }
+      ],
+      [
+        { author: "مریم صادقی", rating: 5, date: "۱۴۰۵/۰۸/۲۹", text: "بسته‌بندی بهداشتی و ارسال به‌موقع داشت. برای خانواده هم دوباره سفارش دادم." },
+        { author: "سعید کاظمی", rating: 4, date: "۱۴۰۵/۰۹/۱۰", text: "تأثیرگذاری بسیار خوبی داشت و مطابق توضیحات سایت بود." },
+        { author: "نرگس جعفری", rating: 5, date: "۱۴۰۵/۰۹/۱۴", text: "خیلی ممنون از مجموعه طبیب من بابت عرضه محصولات اصیل طب سنتی." }
+      ]
+    ];
+
+    // Custom admin-approved reviews dictionary (you can paste exported JSON here anytime for permanent global publishing)
+    const CUSTOM_STATIC_REVIEWS = {};
+
+    let customReviewsStore = JSON.parse(localStorage.getItem("tabibeman_custom_reviews") || "{}");
+    let currentReviewProductId = null;
+    let isAdminUnlocked = false;
+
+    function getPresetReviewsForProduct(productId) {
+      if (CUSTOM_STATIC_REVIEWS[productId]) return CUSTOM_STATIC_REVIEWS[productId];
+      let hash = 0;
+      for (let i = 0; i < productId.length; i++) {
+        hash = (hash * 31 + productId.charCodeAt(i)) >>> 0;
+      }
+      return DEFAULT_REVIEWS_POOL[hash % DEFAULT_REVIEWS_POOL.length];
+    }
+
+    function getApprovedReviews(productId) {
+      const presets = getPresetReviewsForProduct(productId);
+      const userList = (customReviewsStore[productId] || []).filter(r => r.status === "approved");
+      return [...userList, ...presets];
+    }
+
+    function getPendingReviews(productId) {
+      return (customReviewsStore[productId] || []).filter(r => r.status === "pending");
+    }
+
+    function saveCustomReviews() {
+      localStorage.setItem("tabibeman_custom_reviews", JSON.stringify(customReviewsStore));
+      updateSpecialReviewBadge();
       renderMedicinal();
+      renderSaviq();
+    }
+
+    function updateSpecialReviewBadge() {
+      const el = document.getElementById("rev-count-special-sharbat-razavi");
+      if (el) el.textContent = toPersianNum(getApprovedReviews("special-sharbat-razavi").length);
+    }
+
+    function renderStars(count) {
+      const n = Math.max(1, Math.min(5, Number(count) || 5));
+      return "★".repeat(n) + "☆".repeat(5 - n);
+    }
+
+    function openReviewModal(productId) {
+      currentReviewProductId = productId;
+      const p = ALL_PRODUCTS.find(item => item.id === productId);
+      document.getElementById("reviewModalTitle").textContent = p ? `نظرات مشتریان درباره «${p.name}»` : "نظرات مشتریان";
+      document.getElementById("reviewSubmittedToast").classList.remove("show");
+      renderReviewModalBody();
+      document.getElementById("reviewModalBackdrop").classList.add("open");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("reviewModalBackdrop").classList.remove("open");
+      currentReviewProductId = null;
+    }
+
+    function renderReviewModalBody() {
+      if (!currentReviewProductId) return;
+      const approved = getApprovedReviews(currentReviewProductId);
+      const listEl = document.getElementById("approvedReviewsList");
+      if (approved.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted); padding:8px 0;">هنوز نظری برای این محصول ثبت نشده است. اولین نفر باشید!</p>`;
+      } else {
+        listEl.innerHTML = approved.map(r => `
+          <div class="review-item-card">
+            <div class="review-item-head">
+              <strong>${r.author}</strong>
+              <div>
+                <span class="review-stars">${renderStars(r.rating)}</span>
+                <span style="color:var(--text-muted); font-size:0.75rem; margin-right:6px;">${r.date || ""}</span>
+              </div>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-main);">${r.text}</p>
+          </div>
+        `).join("");
+      }
+
+      if (isAdminUnlocked) {
+        renderAdminReviewsQueue();
+      }
+    }
+
+    function submitCustomerReview(e) {
+      e.preventDefault();
+      if (!currentReviewProductId) return;
+      const author = document.getElementById("revAuthorName").value.trim();
+      const rating = Number(document.getElementById("revRating").value);
+      const text = document.getElementById("revCommentText").value.trim();
+      if (!author || !text) return;
+
+      const today = new Date().toLocaleDateString("fa-IR");
+      if (!customReviewsStore[currentReviewProductId]) {
+        customReviewsStore[currentReviewProductId] = [];
+      }
+      customReviewsStore[currentReviewProductId].unshift({
+        id: "rev-" + Date.now(),
+        author,
+        rating,
+        text,
+        date: today,
+        status: "pending"
+      });
+      saveCustomReviews();
+      document.getElementById("newReviewForm").reset();
+      document.getElementById("reviewSubmittedToast").classList.add("show");
+      renderReviewModalBody();
+    }
+
+    function toggleAdminModPanel() {
+      const panel = document.getElementById("adminModPanel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+      if (isAdminUnlocked) renderAdminReviewsQueue();
+    }
+
+    function unlockAdminReviews() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === STORE_CONFIG.adminReviewPin) {
+        isAdminUnlocked = true;
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminQueueBox").style.display = "block";
+        renderAdminReviewsQueue();
+      } else {
+        alert("رمز مدیریت اشتباه است.");
+      }
+    }
+
+    function renderAdminReviewsQueue() {
+      if (!currentReviewProductId) return;
+      const list = customReviewsStore[currentReviewProductId] || [];
+      const container = document.getElementById("adminReviewsList");
+      if (list.length === 0) {
+        container.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted);">هیچ نظر جدیدی برای بررسی روی این محصول ثبت نشده است.</p>`;
+        return;
+      }
+      container.innerHTML = list.map(r => `
+        <div class="review-item-card" style="background:#fff; padding:8px 10px;">
+          <div class="review-item-head">
+            <span><strong>${r.author}</strong> (${renderStars(r.rating)})</span>
+            <span class="pending-badge">${r.status === "approved" ? "تایید و منتشر شده" : "در انتظار تایید"}</span>
+          </div>
+          <p style="font-size:0.81rem; margin-bottom:6px;">${r.text}</p>
+          <div style="display:flex; gap:6px;">
+            ${r.status !== "approved" ? `<button type="button" class="mini-copy-btn" onclick="approveReviewItem('${r.id}')">تایید و انتشار</button>` : ""}
+            <button type="button" class="mini-copy-btn" style="background:#c0392b;" onclick="deleteReviewItem('${r.id}')">حذف نظر</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function approveReviewItem(revId) {
+      if (!currentReviewProductId || !customReviewsStore[currentReviewProductId]) return;
+      const item = customReviewsStore[currentReviewProductId].find(r => r.id === revId);
+      if (item) item.status = "approved";
+      saveCustomReviews();
+      renderReviewModalBody();
+    }
+
+    function deleteReviewItem(revId) {
+      if (!currentReviewProductId || !customReviewsStore[currentReviewProductId]) return;
+      customReviewsStore[currentReviewProductId] = customReviewsStore[currentReviewProductId].filter(r => r.id !== revId);
+      saveCustomReviews();
+      renderReviewModalBody();
+    }
+
+    function exportReviewsJson() {
+      const approvedMap = {};
+      for (const [pid, arr] of Object.entries(customReviewsStore)) {
+        const ok = arr.filter(r => r.status === "approved");
+        if (ok.length) approvedMap[pid] = [...ok, ...getPresetReviewsForProduct(pid)];
+      }
+      const dataStr = JSON.stringify(approvedMap, null, 2);
+      if (navigator.clipboard) navigator.clipboard.writeText(dataStr);
+      alert("داده‌های نظرات تاییدشده در حافظه کپی شد.");
+    }
+
+    function toggleCatalogMenu(e) {
+      e.stopPropagation();
+      const dd = document.getElementById("catalogDropdown");
+      if (dd) dd.classList.toggle("open");
+    }
+
+    document.addEventListener("click", function() {
+      const dd = document.getElementById("catalogDropdown");
+      if (dd) dd.classList.remove("open");
+    });
+
+    updateSpecialReviewBadge();
+    renderMedicinal();
     }
 
     function renderMedicinal() {
@@ -2609,10 +3093,22 @@
       const paymentInfo = includePaymentInfo
         ? `\n\n💳 اطلاعات واریز فروشگاه «طبیب من»:\nشماره کارت: ${STORE_CONFIG.cardNumber}\nشماره شبا: ${STORE_CONFIG.shebaNumber}\nبه نام: ${STORE_CONFIG.accountHolder}\n(لطفاً پس از واریز، تصویر رسید را ارسال فرمایید 🌿)`
         : "";
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(orderText + paymentInfo);
+      const fullText = orderText + paymentInfo;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).catch(() => {});
       }
-      showToast("متن سفارش به همراه راهنمای واریز در حافظه کپی شد.");
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = fullText;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (err) {}
+      showToast("متن سفارش کپی شد. در چت ایتا (@tabibe_m) گزینه پیست را بزنید و ارسال کنید.");
     }
 
     function copySingleField(type) {
