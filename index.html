@@ -2885,7 +2885,7 @@
     function copyOrderText(includePaymentInfo = true) {
       const orderText = document.getElementById("invoiceText").textContent;
       const paymentInfo = includePaymentInfo
-        ? `\n\n💳 اطلاعات واریز فروشگاه «طبیب من»:\nشماره کارت (برای کپی لمس کنید):\n\`${STORE_CONFIG.cardNumber}\`\nشماره شبا (برای کپی لمس کنید):\n\`${STORE_CONFIG.shebaNumber}\`\nبه نام: ${STORE_CONFIG.accountHolder}\n(لطفاً پس از واریز، تصویر رسید را ارسال فرمایید 🌿)`
+        ? `\n\n💳 اطلاعات واریز فروشگاه «طبیب من»:\nشماره کارت:\n${STORE_CONFIG.cardNumber}\nشماره شبا:\n${STORE_CONFIG.shebaNumber}\nبه نام: ${STORE_CONFIG.accountHolder}\n(لطفاً پس از واریز، تصویر رسید را ارسال فرمایید 🌿)`
         : "";
       const fullText = orderText + paymentInfo;
       if (navigator.clipboard && navigator.clipboard.writeText) {
