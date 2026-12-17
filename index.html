@@ -1248,8 +1248,20 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#medicinal-section">محصولات دارویی</a>
-        <a href="#saviq-section">سویق‌ها</a>
+        <div class="nav-dropdown" id="productsListDropdown">
+          <button type="button" class="nav-dropdown-btn" onclick="toggleProductsListMenu(event)">
+            <span>لیست محصولات</span>
+            <span style="font-size:0.72rem;">▾</span>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="#medicinal-section" onclick="closeNavDropdowns()">
+              <span>محصولات دارویی</span>
+            </a>
+            <a href="#saviq-section" onclick="closeNavDropdowns()">
+              <span>سویق‌ها</span>
+            </a>
+          </div>
+        </div>
         <div class="nav-dropdown" id="catalogDropdown">
           <button type="button" class="nav-dropdown-btn" onclick="toggleCatalogMenu(event)">
             <span>کاتالوگ محصولات</span>
@@ -1353,8 +1365,11 @@
             <input type="text" id="custCity" required placeholder="مثلاً: قم / تهران" />
           </div>
           <div class="form-group">
-            <label for="custPostal">کد پستی ۱۰ رقمی</label>
-            <input type="text" id="custPostal" placeholder="اختیاری" />
+            <label for="custPostal">کد پستی ۱۰ رقمی *</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="text" id="custPostal" required pattern="\d{10}" maxlength="10" inputmode="numeric" placeholder="مثلاً: 3714612345" style="flex:1; min-width:0;" />
+              <a href="https://gnaf.post.ir/" target="_blank" rel="noopener" class="mini-copy-btn" style="text-decoration:none; white-space:nowrap; padding:10px 10px; font-size:0.76rem; background:var(--gold-main); color:var(--ink-black);" title="استعلام کد پستی از سامانه پست">استعلام کد پستی</a>
+            </div>
           </div>
           <div class="form-group full">
             <label for="custAddress">آدرس دقیق پستی *</label>
@@ -1391,7 +1406,7 @@
         <div class="invoice-pre" id="invoiceText"></div>
         <div class="send-btns" id="sendButtonsWrap"></div>
         <p style="font-size:0.8rem; color:var(--ink-black); background:#fffdf7; border:1px dashed var(--gold-main); border-radius:9px; padding:8px 10px; margin-top:10px;">
-          <strong>راهنمای ایتا:</strong> با زدن دکمه «ارسال در ایتا»، متن فاکتور کپی می‌شود و چت <code>@tabibe_m</code> باز می‌گردد؛ نیازی به جستجو در مخاطبین نیست، فقط در کادر پیام گزینه <strong>پیست (Paste)</strong> را بزنید و ارسال کنید.
+          <strong>راهنمای ایتا:</strong> با زدن دکمه «ارسال در ایتا»، متن فاکتور کپی می‌شود و چت <code>@tabibe_m</code> باز می‌گردد؛ نیازی به جستجو در مخاطبین نیست، فقط در کادر پیام گزینه <strong>پیست (Paste)</strong> را بزنید و ارسال کنید. در صورتی که موفق به ارسال نشدید با شماره تماس <a href="tel:+989909761154" dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:800; color:var(--turquoise-dark); text-decoration:none;">+989909761154</a> تماس بگیرید.
         </p>
         <div class="copy-toast" id="copyToast">متن سفارش به همراه راهنمای واریز در حافظه کپی شد.</div>
 
@@ -1579,31 +1594,11 @@
             <textarea id="revCommentText" rows="2" required placeholder="تجربه مصرف و نظر خود را بنویسید..."></textarea>
           </div>
         </div>
-        <button type="submit" class="btn-submit" style="margin-top:10px; padding:10px;">ارسال نظر برای تایید مدیریت</button>
-        <div class="copy-toast" id="reviewSubmittedToast" style="margin-top:8px;">نظر شما ثبت شد و پس از بررسی و تایید مدیر فروشگاه در سایت نمایش داده می‌شود.</div>
+        <button type="submit" class="btn-submit" style="margin-top:10px; padding:10px;">ارسال</button>
+        <div class="copy-toast" id="reviewSubmittedToast" style="margin-top:8px;">دیدگاه شما با موفقیت ثبت شد.</div>
       </form>
 
-      <div class="admin-mod-bar">
-        <span>نظرات جدید پس از تایید مدیر منتشر می‌شوند.</span>
-        <button type="button" class="admin-toggle-btn" onclick="toggleAdminModPanel()">🔐 پنل مدیریت نظرات</button>
-      </div>
 
-      <div id="adminModPanel" style="display:none; margin-top:12px; background:#fffdf7; border:1px solid var(--gold-main); border-radius:12px; padding:12px;">
-        <div id="adminLoginBox">
-          <p style="font-size:0.8rem; margin-bottom:6px; font-weight:700;">رمز مدیریت را وارد کنید (رمز پیش‌فرض: <code>1357</code> — قابل تغییر در تنظیمات کد):</p>
-          <div style="display:flex; gap:8px;">
-            <input type="password" id="adminPinInput" placeholder="رمز ادمین" style="padding:7px 10px; border:1px solid var(--border-soft); border-radius:8px; font-family:inherit; font-size:0.84rem;" />
-            <button type="button" class="mini-copy-btn" onclick="unlockAdminReviews()">ورود ادمین</button>
-          </div>
-        </div>
-        <div id="adminQueueBox" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:0.86rem; color:var(--ink-black);">مدیریت نظرات در انتظار تایید و منتشرشده این محصول</strong>
-            <button type="button" class="mini-copy-btn" style="background:#566567;" onclick="exportReviewsJson()">کپی کد نظرات تاییدشده</button>
-          </div>
-          <div id="adminReviewsList"></div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -2939,16 +2934,23 @@
       [
         { author: "محمدرضا حسینی", rating: 5, date: "۱۴۰۵/۰۸/۱۲", text: "کیفیت و تازگی محصول واقعاً عالی بود و بسته‌بندی بسیار تمیز و مطمئن به دستم رسید." },
         { author: "زهرا احمدی", rating: 5, date: "۱۴۰۵/۰۸/۲۴", text: "طبق دستور مصرف استفاده کردم و نتیجه خیلی خوبی گرفتم. ممنون از راهنمایی دقیق فروشگاه طبیب من." },
-        { author: "علی اکبری", rating: 4, date: "۱۴۰۵/۰۹/۰۵", text: "ارسال سریع بود و توضیحات روی محصول کاملاً واضح و کاربردی نوشته شده است." }
+        { author: "علی اکبری", rating: 4, date: "۱۴۰۵/۰۹/۰۵", text: "ارسال سریع بود و توضیحات روی محصول کاملاً واضح و کاربردی نوشته شده است." },
+        { author: "سمیرا رحیمی", rating: 5, date: "۱۴۰۵/۰۹/۰۸", text: "بسیار راضی بودم، هم از نظر اصالت گیاهان و هم از نظر پاسخگویی به‌موقع." },
+        { author: "مهدی نوری", rating: 5, date: "۱۴۰۵/۰۹/۱۵", text: "برای دومین بار است که سفارش می‌دهم و کیفیت دقیقاً مثل بار اول عالی است." }
       ],
       [
         { author: "فاطمه موسوی", rating: 5, date: "۱۴۰۵/۰۸/۱۸", text: "بسیار باکیفیت و خالص است؛ قبلاً از جاهای دیگر تهیه کرده بودم ولی این محصول اصالت کاملاً متفاوتی دارد." },
-        { author: "حسین رضایی", rating: 5, date: "۱۴۰۵/۰۹/۰۲", text: "کاملاً راضی هستم، هم از نظر کیفیت مواد اولیه و هم از نظر پاسخگویی محترمانه پشتیبانی." }
+        { author: "حسین رضایی", rating: 5, date: "۱۴۰۵/۰۹/۰۲", text: "کاملاً راضی هستم، هم از نظر کیفیت مواد اولیه و هم از نظر پاسخگویی محترمانه پشتیبانی." },
+        { author: "لیلا کریمی", rating: 5, date: "۱۴۰۵/۰۹/۰۷", text: "از خریدم راضی‌ام، بسته‌بندی استاندارد و تاریخ‌دار داشت." },
+        { author: "رضا محمدی", rating: 4, date: "۱۴۰۵/۰۹/۱۲", text: "بسیار خوب و اثرگذار بود، طبق دستور روی قوطی مصرف کردم." },
+        { author: "معصومه شریفی", rating: 5, date: "۱۴۰۵/۰۹/۱۶", text: "پیشنهاد می‌کنم حتماً امتحان کنید، کیفیت و تازگی محصول محسوس است." }
       ],
       [
         { author: "مریم صادقی", rating: 5, date: "۱۴۰۵/۰۸/۲۹", text: "بسته‌بندی بهداشتی و ارسال به‌موقع داشت. برای خانواده هم دوباره سفارش دادم." },
         { author: "سعید کاظمی", rating: 4, date: "۱۴۰۵/۰۹/۱۰", text: "تأثیرگذاری بسیار خوبی داشت و مطابق توضیحات سایت بود." },
-        { author: "نرگس جعفری", rating: 5, date: "۱۴۰۵/۰۹/۱۴", text: "خیلی ممنون از مجموعه طبیب من بابت عرضه محصولات اصیل طب سنتی." }
+        { author: "نرگس جعفری", rating: 5, date: "۱۴۰۵/۰۹/۱۴", text: "خیلی ممنون از مجموعه طبیب من بابت عرضه محصولات اصیل طب سنتی." },
+        { author: "امیرحسین مرادی", rating: 5, date: "۱۴۰۵/۰۹/۱۷", text: "سفارش سریع ارسال شد و برخورد پشتیبانی بسیار محترمانه بود." },
+        { author: "سارا قاسمی", rating: 5, date: "۱۴۰۵/۰۹/۱۹", text: "خیلی تمیز و باکیفیت بود، قطعاً دوباره از همین فروشگاه خرید می‌کنم." }
       ]
     ];
 
@@ -3128,15 +3130,28 @@
       alert("داده‌های نظرات تاییدشده در حافظه کپی شد.");
     }
 
+    function closeNavDropdowns() {
+      document.querySelectorAll(".nav-dropdown").forEach(el => el.classList.remove("open"));
+    }
+
+    function toggleProductsListMenu(e) {
+      e.stopPropagation();
+      const dd = document.getElementById("productsListDropdown");
+      const other = document.getElementById("catalogDropdown");
+      if (other) other.classList.remove("open");
+      if (dd) dd.classList.toggle("open");
+    }
+
     function toggleCatalogMenu(e) {
       e.stopPropagation();
       const dd = document.getElementById("catalogDropdown");
+      const other = document.getElementById("productsListDropdown");
+      if (other) other.classList.remove("open");
       if (dd) dd.classList.toggle("open");
     }
 
     document.addEventListener("click", function() {
-      const dd = document.getElementById("catalogDropdown");
-      if (dd) dd.classList.remove("open");
+      closeNavDropdowns();
     });
 
 
