@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>طبیب من | محصولات طب سنتی</title>
+  <title>طب باز | محصولات طب سنتی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -23,8 +23,7 @@
       --text-muted: #566567;
       --border-soft: #dfd5c0;
       --eitaa: #ee7c24;
-      --whatsapp: #22b55b;
-      --telegram: #1e96d6;
+      --bale: #0fa38a;
       --shadow-sm: 0 4px 16px rgba(12, 107, 104, 0.06);
       --shadow-md: 0 12px 30px rgba(24, 32, 34, 0.09);
       --radius-lg: 22px;
@@ -628,9 +627,26 @@
 
     .messenger-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-top: 4px;
+    }
+    .msg-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .msg-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .msg-icon-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     .msg-option {
@@ -648,8 +664,7 @@
     .msg-option span { display: block; font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
 
     .msg-option.active[data-msg="eitaa"] { border-color: var(--eitaa); background: #fff5ed; color: #b95306; }
-    .msg-option.active[data-msg="whatsapp"] { border-color: var(--whatsapp); background: #edfff3; color: #127c3a; }
-    .msg-option.active[data-msg="telegram"] { border-color: var(--telegram); background: #edf8ff; color: #0e6b99; }
+    .msg-option.active[data-msg="bale"] { border-color: var(--bale); background: #e8fbf7; color: #086e5d; }
 
     .btn-submit {
       width: 100%;
@@ -708,8 +723,7 @@
     }
 
     .bg-eitaa { background: var(--eitaa); }
-    .bg-whatsapp { background: var(--whatsapp); }
-    .bg-telegram { background: var(--telegram); }
+    .bg-bale { background: var(--bale); }
     .bg-copy { background: var(--turquoise-main); }
 
     .payment-guide {
@@ -1255,7 +1269,7 @@
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
-        <img src="./IMAGE/logo-tabibeman.jpg" alt="لوگوی طبیب من" class="brand-logo-img" />
+        <img src="./IMAGE/logo-tebbaz.png" alt="لوگوی طب باز" class="brand-logo-img" />
       </a>
 
       <nav class="nav-links">
@@ -1279,11 +1293,11 @@
             <span style="font-size:0.72rem;">▾</span>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="./catalog-medicinal.pdf" download="کاتالوگ-محصولات-دارویی-طبیب-من.pdf" target="_blank" rel="noopener">
+            <a href="./catalog-medicinal.pdf" download="کاتالوگ-محصولات-دارویی-طب-باز.pdf" target="_blank" rel="noopener">
               <span>کاتالوگ محصولات دارویی</span>
               <span class="pdf-pill">PDF</span>
             </a>
-            <a href="./catalog-saviqha.pdf" download="کاتالوگ-سویق-ها-طبیب-من.pdf" target="_blank" rel="noopener">
+            <a href="./catalog-saviqha.pdf" download="کاتالوگ-سویق-ها-طب-باز.pdf" target="_blank" rel="noopener">
               <span>کاتالوگ سویق‌ها</span>
               <span class="pdf-pill">PDF</span>
             </a>
@@ -1389,18 +1403,14 @@
 
           <div class="form-group full">
             <label>انتخاب پیام‌رسان برای ارسال سفارش *</label>
-            <div class="messenger-grid">
+                        <div class="messenger-grid">
               <div class="msg-option active" data-msg="eitaa" onclick="selectMessenger('eitaa')">
-                ایتا (Eitaa)
-                <span>پیشنهادی بدون فیلتر</span>
+                <span class="msg-title-row"><svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity="0.18"/><path d="M12 4.5a7.5 7.5 0 1 0 3.3 14.24l2.2.63-.63-2.16A7.5 7.5 0 0 0 12 4.5zm0 2.2a5.3 5.3 0 0 1 2.75 9.83l-.45.27.2.74-.54-.15-.33.1A5.3 5.3 0 1 1 12 6.7z"/></svg><span>ایتا</span></span>
+                <span>ارسال فاکتور در چت</span>
               </div>
-              <div class="msg-option" data-msg="whatsapp" onclick="selectMessenger('whatsapp')">
-                واتساپ (WhatsApp)
-                <span>ارسال مستقیم چت</span>
-              </div>
-              <div class="msg-option" data-msg="telegram" onclick="selectMessenger('telegram')">
-                تلگرام (Telegram)
-                <span>ارسال به پشتیبانی</span>
+              <div class="msg-option" data-msg="bale" onclick="selectMessenger('bale')">
+                <span class="msg-title-row"><svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6" opacity="0.18"/><path d="M7.5 12.2l2.9 2.9 6.1-6.2-1.5-1.5-4.6 4.7-1.4-1.4-1.5 1.5z"/></svg><span>بله</span></span>
+                <span>درخواست پول در چت</span>
               </div>
             </div>
           </div>
@@ -1417,7 +1427,7 @@
         <div class="invoice-pre" id="invoiceText"></div>
         <div class="send-btns" id="sendButtonsWrap"></div>
         <p style="font-size:0.8rem; color:var(--ink-black); background:#fffdf7; border:1px dashed var(--gold-main); border-radius:9px; padding:8px 10px; margin-top:10px;">
-          <strong>راهنمای ایتا:</strong> با زدن دکمه «ارسال در ایتا»، متن فاکتور کپی می‌شود و چت <code>@tabibe_m</code> باز می‌گردد؛ نیازی به جستجو در مخاطبین نیست، فقط در کادر پیام گزینه <strong>پیست (Paste)</strong> را بزنید و ارسال کنید. در صورتی که موفق به ارسال نشدید با شماره تماس <a href="tel:+989909761154" dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:800; color:var(--turquoise-dark); text-decoration:none;">+989909761154</a> تماس بگیرید.
+          <strong>راهنمای ایتا:</strong> با زدن دکمه «ارسال در ایتا»، متن فاکتور کپی می‌شود و چت <code>@tebbaz_ir</code> باز می‌گردد؛ نیازی به جستجو در مخاطبین نیست، فقط در کادر پیام گزینه <strong>پیست (Paste)</strong> را بزنید و ارسال کنید. در صورتی که موفق به ارسال نشدید با شماره تماس <a href="tel:+989909761154" dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:800; color:var(--turquoise-dark); text-decoration:none;">+989909761154</a> تماس بگیرید.
         </p>
         <div class="copy-toast" id="copyToast">متن سفارش به همراه راهنمای واریز در حافظه کپی شد.</div>
 
@@ -1445,7 +1455,7 @@
 
   <main class="container">
     <section class="hero-banner">
-      <img src="./IMAGE/banner-main.jpg" alt="بنر صفحه اصلی طبیب من" />
+      <img src="./IMAGE/banner-main.jpg" alt="بنر صفحه اصلی طب باز" />
     </section>
 
     <section class="special-showcase" id="special-section">
@@ -1516,7 +1526,7 @@
         <article class="guide-card">
           <div class="step-badge">۲</div>
           <h3>تکمیل مشخصات گیرنده</h3>
-          <p>در پنجره تکمیل خرید، نام، شماره موبایل، شهر و آدرس دقیق پستی را وارد کرده و پیام‌رسان دلخواه (ایتا، واتساپ یا تلگرام) را انتخاب نمایید.</p>
+          <p>در پنجره تکمیل خرید، نام، شماره موبایل، شهر و آدرس دقیق پستی را وارد کرده و پیام‌رسان دلخواه (ایتا یا بله) را انتخاب نمایید.</p>
         </article>
         <article class="guide-card">
           <div class="step-badge">۳</div>
@@ -1533,20 +1543,18 @@
       <div class="contact-strip" id="contact-section">
         <div class="contact-strip-info">
           <h3>ارتباط با ما</h3>
-          <p>برای مشاوره، پیگیری سفارش و ارسال رسید از طریق واتساپ بیزینس، ایتا و تلگرام در خدمت شما هستیم:</p>
+          <p>برای مشاوره، پیگیری سفارش و ارسال رسید از طریق ایتا و بله در خدمت شما هستیم:</p>
         </div>
-        <div class="contact-links">
-          <a class="contact-chip bg-eitaa" href="https://eitaa.com/tabibe_m" target="_blank" rel="noopener">
+                <div class="contact-links">
+          <a class="contact-chip bg-eitaa" href="https://eitaa.com/tebbaz_ir" target="_blank" rel="noopener">
+            <svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity="0.18"/><path d="M12 4.5a7.5 7.5 0 1 0 3.3 14.24l2.2.63-.63-2.16A7.5 7.5 0 0 0 12 4.5zm0 2.2a5.3 5.3 0 0 1 2.75 9.83l-.45.27.2.74-.54-.15-.33.1A5.3 5.3 0 1 1 12 6.7z"/></svg>
             <span>ایتا</span>
-            <code>@tabibe_m</code>
+            <code>@tebbaz_ir</code>
           </a>
-          <a class="contact-chip bg-whatsapp" href="https://wa.me/tabibe_man" target="_blank" rel="noopener">
-            <span>واتساپ</span>
-            <code>@tabibe_man</code>
-          </a>
-          <a class="contact-chip bg-telegram" href="https://t.me/+989909761154" target="_blank" rel="noopener">
-            <span>تلگرام</span>
-            <code>+989909761154</code>
+          <a class="contact-chip bg-bale" href="https://ble.ir/tebbaz_ir" target="_blank" rel="noopener">
+            <svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6" opacity="0.18"/><path d="M7.5 12.2l2.9 2.9 6.1-6.2-1.5-1.5-4.6 4.7-1.4-1.4-1.5 1.5z"/></svg>
+            <span>بله</span>
+            <code>@tebbaz_ir</code>
           </a>
         </div>
       </div>
@@ -1614,17 +1622,15 @@
   </div>
 
   <footer>
-    <p>فروشگاه اینترنتی «طبیب من»</p>
-    <p style="margin-top:6px; color:var(--gold-light);">واتساپ بیزینس: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">@tabibe_man</span> | ایتا: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">@tabibe_m</span> | تلگرام: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">+989909761154</span></p>
+    <p>فروشگاه اینترنتی «طب باز»</p>
+    <p style="margin-top:6px; color:var(--gold-light);">ایتا: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">@tebbaz_ir</span> | بله: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">@tebbaz_ir</span> | تماس: <span dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:700;">+989909761154</span></p>
   </footer>
 
   <script>
     const STORE_CONFIG = {
       contactPhoneIntl: "+989909761154",
-      whatsappUsername: "tabibe_man",
-      telegramPhone: "+989909761154",
-      telegramUsername: "jafarRabieiasl",
-      eitaaUsername: "tabibe_m",
+      eitaaUsername: "tebbaz_ir",
+      baleUsername: "tebbaz_ir",
       eitaaPhone: "+989909761154",
       cardNumber: "6037997249528630",
       shebaNumber: "IR240170000000305924063007",
@@ -1652,7 +1658,7 @@
     "weight": "قوطی بزرگ",
     "price": 150000,
     "image": "./IMAGE/med-01.jpg",
-    "ingredients": "پودر خالص خولنجان (فرآورده طب سنتی «طبیب من»)",
+    "ingredients": "پودر خالص خولنجان (فرآورده طب سنتی «طب باز»)",
     "benefits": "بزرگ کننده اعضای گوناگون بدن",
     "usage": "۴۰ شب هر شب به اندازه نیاز با روغن زیتون خمیر و به موضع مالیده شود و روی آن پلاستیک کشیده و صبح شسته شود. پیش از آن ۱۵ دقیقه با روغن کنجد یا سیاه‌دانه ماساژ داده شود."
   },
@@ -2587,14 +2593,14 @@
 
     let showAllMed = false;
     let selectedMessenger = "eitaa";
-    let cart = JSON.parse(localStorage.getItem("tabibeman_cart") || "{}");
+    let cart = JSON.parse(localStorage.getItem("tebbaz_cart") || "{}");
 
     function toPersianNum(num) {
       return Number(num).toLocaleString("fa-IR");
     }
 
     function saveCart() {
-      localStorage.setItem("tabibeman_cart", JSON.stringify(cart));
+      localStorage.setItem("tebbaz_cart", JSON.stringify(cart));
       renderCart();
     }
 
@@ -2831,10 +2837,10 @@
 
       const total = subtotal + STORE_CONFIG.shippingCost;
       const orderCode = "TM-" + Math.floor(100000 + Math.random() * 900000);
-      const messengerTitles = { eitaa: "ایتا", whatsapp: "واتساپ", telegram: "تلگرام" };
+      const messengerTitles = { eitaa: "ایتا", bale: "بله" };
 
       const orderSummary = [
-        `🌿 سفارش جدید فروشگاه «طبیب من»`,
+        `🌿 سفارش جدید فروشگاه «طب باز»`,
         `🔖 کد پیگیری: ${orderCode}`,
         `👤 نام گیرنده: ${name}`,
         `📱 موبایل: ${phone}`,
@@ -2850,11 +2856,7 @@
       ].join("\n");
 
       const encoded = encodeURIComponent(orderSummary);
-      const links = {
-        eitaa: `https://eitaa.com/${STORE_CONFIG.eitaaUsername}`,
-        whatsapp: `https://wa.me/${STORE_CONFIG.whatsappUsername}?text=${encoded}`,
-        telegram: `https://t.me/${STORE_CONFIG.telegramPhone}?text=${encoded}`
-      };
+      const links = { eitaa: `https://eitaa.com/${STORE_CONFIG.eitaaUsername}`, bale: `https://ble.ir/${STORE_CONFIG.baleUsername}` };
 
       document.getElementById("invoiceHeader").textContent = `پیش‌فاکتور ${orderCode} صادر شد`;
       document.getElementById("invoiceText").textContent = orderSummary;
@@ -2863,14 +2865,8 @@
       document.getElementById("displayShebaNumber").textContent = STORE_CONFIG.shebaNumber;
       document.getElementById("displayAccountHolder").textContent = STORE_CONFIG.accountHolder;
 
-      const btnsHtml = [
-        `<a class="btn-messenger bg-eitaa" href="${links.eitaa}" target="_blank" rel="noopener" onclick="copyOrderText(true)">ارسال در ایتا</a>`,
-        `<a class="btn-messenger bg-whatsapp" href="${links.whatsapp}" target="_blank" rel="noopener" onclick="copyOrderText(true)">ارسال در واتساپ</a>`,
-        `<a class="btn-messenger bg-telegram" href="${links.telegram}" target="_blank" rel="noopener" onclick="copyOrderText(true)">ارسال در تلگرام</a>`,
-        `<button type="button" class="btn-messenger bg-copy" onclick="copyOrderText(true)">کپی متن سفارش و راهنمای واریز</button>`
-      ];
-
-      const orderMap = { eitaa: 0, whatsapp: 1, telegram: 2 };
+      const btnsHtml = [`<a class="btn-messenger bg-eitaa" href="${links.eitaa}" target="_blank" rel="noopener" onclick="copyOrderText(true)"><svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity="0.18"/><path d="M12 4.5a7.5 7.5 0 1 0 3.3 14.24l2.2.63-.63-2.16A7.5 7.5 0 0 0 12 4.5zm0 2.2a5.3 5.3 0 0 1 2.75 9.83l-.45.27.2.74-.54-.15-.33.1A5.3 5.3 0 1 1 12 6.7z"/></svg> ایتا</a>`, `<a class="btn-messenger bg-bale" href="${links.bale}" target="_blank" rel="noopener" onclick="copyOrderText(true)"><svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6" opacity="0.18"/><path d="M7.5 12.2l2.9 2.9 6.1-6.2-1.5-1.5-4.6 4.7-1.4-1.4-1.5 1.5z"/></svg> بله</a>`, `<button type="button" class="btn-messenger bg-copy" onclick="copyOrderText(true)">کپی متن سفارش و راهنمای واریز</button>`];
+      const orderMap = { eitaa: 0, bale: 1 };
       const primaryIdx = orderMap[selectedMessenger];
       const primaryBtn = btnsHtml.splice(primaryIdx, 1)[0];
       btnsHtml.unshift(primaryBtn);
@@ -2891,7 +2887,7 @@
     function copyOrderText(includePaymentInfo = true) {
       const orderText = document.getElementById("invoiceText").textContent;
       const paymentInfo = includePaymentInfo
-        ? `\n\n💳 اطلاعات واریز فروشگاه «طبیب من»:\nشماره کارت:\n${STORE_CONFIG.cardNumber}\nشماره شبا:\n${STORE_CONFIG.shebaNumber}\nبه نام: ${STORE_CONFIG.accountHolder}\n(لطفاً پس از واریز، تصویر رسید را ارسال فرمایید 🌿)`
+        ? `\n\n💳 اطلاعات واریز فروشگاه «طب باز»:\nشماره کارت:\n${STORE_CONFIG.cardNumber}\nشماره شبا:\n${STORE_CONFIG.shebaNumber}\nبه نام: ${STORE_CONFIG.accountHolder}\n(لطفاً پس از واریز، تصویر رسید را ارسال فرمایید 🌿)`
         : "";
       const fullText = orderText + paymentInfo;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2908,7 +2904,7 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
       } catch (err) {}
-      showToast("متن سفارش کپی شد. در چت ایتا (@tabibe_m) گزینه پیست را بزنید و ارسال کنید.");
+      showToast("متن سفارش کپی شد. در چت ایتا (@tebbaz_ir) گزینه پیست را بزنید و ارسال کنید.");
     }
 
     function copySingleField(type) {
@@ -2944,7 +2940,7 @@
     const DEFAULT_REVIEWS_POOL = [
       [
         { author: "محمدرضا حسینی", rating: 5, date: "۱۴۰۵/۰۸/۱۲", text: "کیفیت و تازگی محصول واقعاً عالی بود و بسته‌بندی بسیار تمیز و مطمئن به دستم رسید." },
-        { author: "زهرا احمدی", rating: 5, date: "۱۴۰۵/۰۸/۲۴", text: "طبق دستور مصرف استفاده کردم و نتیجه خیلی خوبی گرفتم. ممنون از راهنمایی دقیق فروشگاه طبیب من." },
+        { author: "زهرا احمدی", rating: 5, date: "۱۴۰۵/۰۸/۲۴", text: "طبق دستور مصرف استفاده کردم و نتیجه خیلی خوبی گرفتم. ممنون از راهنمایی دقیق فروشگاه طب باز." },
         { author: "علی اکبری", rating: 4, date: "۱۴۰۵/۰۹/۰۵", text: "ارسال سریع بود و توضیحات روی محصول کاملاً واضح و کاربردی نوشته شده است." },
         { author: "سمیرا رحیمی", rating: 5, date: "۱۴۰۵/۰۹/۰۸", text: "بسیار راضی بودم، هم از نظر اصالت گیاهان و هم از نظر پاسخگویی به‌موقع." },
         { author: "مهدی نوری", rating: 5, date: "۱۴۰۵/۰۹/۱۵", text: "برای دومین بار است که سفارش می‌دهم و کیفیت دقیقاً مثل بار اول عالی است." }
@@ -2959,7 +2955,7 @@
       [
         { author: "مریم صادقی", rating: 5, date: "۱۴۰۵/۰۸/۲۹", text: "بسته‌بندی بهداشتی و ارسال به‌موقع داشت. برای خانواده هم دوباره سفارش دادم." },
         { author: "سعید کاظمی", rating: 4, date: "۱۴۰۵/۰۹/۱۰", text: "تأثیرگذاری بسیار خوبی داشت و مطابق توضیحات سایت بود." },
-        { author: "نرگس جعفری", rating: 5, date: "۱۴۰۵/۰۹/۱۴", text: "خیلی ممنون از مجموعه طبیب من بابت عرضه محصولات اصیل طب سنتی." },
+        { author: "نرگس جعفری", rating: 5, date: "۱۴۰۵/۰۹/۱۴", text: "خیلی ممنون از مجموعه طب باز بابت عرضه محصولات اصیل طب سنتی." },
         { author: "امیرحسین مرادی", rating: 5, date: "۱۴۰۵/۰۹/۱۷", text: "سفارش سریع ارسال شد و برخورد پشتیبانی بسیار محترمانه بود." },
         { author: "سارا قاسمی", rating: 5, date: "۱۴۰۵/۰۹/۱۹", text: "خیلی تمیز و باکیفیت بود، قطعاً دوباره از همین فروشگاه خرید می‌کنم." }
       ]
@@ -2968,7 +2964,7 @@
     // Custom admin-approved reviews dictionary (you can paste exported JSON here anytime for permanent global publishing)
     const CUSTOM_STATIC_REVIEWS = {};
 
-    let customReviewsStore = JSON.parse(localStorage.getItem("tabibeman_custom_reviews") || "{}");
+    let customReviewsStore = JSON.parse(localStorage.getItem("tebbaz_custom_reviews") || "{}");
     let currentReviewProductId = null;
     let isAdminUnlocked = false;
 
@@ -2992,7 +2988,7 @@
     }
 
     function saveCustomReviews() {
-      localStorage.setItem("tabibeman_custom_reviews", JSON.stringify(customReviewsStore));
+      localStorage.setItem("tebbaz_custom_reviews", JSON.stringify(customReviewsStore));
       updateSpecialReviewBadge();
       renderMedicinal();
       renderSaviq();
