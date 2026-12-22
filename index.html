@@ -425,7 +425,7 @@
     }
 
     .product-img-wrap {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 4;
       background: #f5f1e7;
       position: relative;
       overflow: hidden;
@@ -436,7 +436,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 78%;
       display: block;
       transition: transform 0.3s;
     }
@@ -1515,7 +1514,6 @@
             <p style="font-size:0.79rem; line-height:1.65; color:var(--ink-black); background:#fffdf7; border:1px dashed var(--gold-main); border-radius:9px; padding:8px 10px; margin-top:8px;">
               <strong>راهنمای ارسال فاکتور:</strong> با کلیک روی هر پیام‌رسان (پس از تکمیل مشخصات بالا)، پیش‌فاکتور صادر و مستقیماً به آن پیام‌رسان هدایت می‌شوید. در <strong>ایتا</strong> و <strong>بله</strong> متن فاکتور به‌صورت خودکار کپی می‌شود؛ کافی است داخل چت گزینه <strong>پیست (Paste / جایگذاری)</strong> را بزنید و ارسال کنید. در <strong>واتساپ</strong> متن فاکتور مستقیماً در کادر پیام قرار می‌گیرد.
             </p>
-          </div>
           </div>
         </div>
 
@@ -2942,8 +2940,12 @@
         el.classList.toggle("active", el.dataset.msg === msg);
       });
       const form = document.getElementById("orderForm");
-      if (form && Object.keys(cart).length > 0 && form.checkValidity()) {
-        handleOrderSubmit(null, true);
+      if (form && Object.keys(cart).length > 0) {
+        if (form.checkValidity()) {
+          handleOrderSubmit(null, true);
+        } else {
+          form.reportValidity();
+        }
       }
     }
 
@@ -3171,7 +3173,11 @@
 
     function saveCustomReviews() {
       localStorage.setItem("tebbaz_custom_reviews", JSON.stringify(customReviewsStore));
-  
+      updateSpecialReviewBadge();
+      renderMedicinal();
+      renderSaviq();
+    }
+
     const CUSTOMER_PROFILE_KEY = "tebbaz_customer_profile";
     const CUSTOMER_ORDERS_KEY = "tebbaz_order_history";
 
@@ -3200,6 +3206,31 @@
         if (el) el.value = "";
       });
       showToast("اطلاعات ذخیره‌شده فرم پاک شد.");
+    }
+
+
+    function reorderFromHistory(idx) {
+      try {
+        const list = JSON.parse(localStorage.getItem(CUSTOMER_ORDERS_KEY) || "[]");
+        const rec = list[idx];
+        if (!rec || !Array.isArray(rec.items)) return;
+        rec.items.forEach(it => {
+          cart[it.id] = (cart[it.id] || 0) + (Number(it.qty) || 1);
+        });
+        saveCart();
+        showToast("اقلام سفارش قبلی به سبد خرید اضافه شدند.");
+      } catch (err) {}
+    }
+
+    function copyHistorySummary(idx) {
+      try {
+        const list = JSON.parse(localStorage.getItem(CUSTOMER_ORDERS_KEY) || "[]");
+        const rec = list[idx];
+        if (!rec) return;
+        const txt = `کد سفارش: ${rec.code}\nتاریخ: ${rec.date || ""}\nمبلغ: ${toPersianNum(rec.total)} تومان\nاقلام: ${rec.itemsText || ""}`;
+        copyTextNow(txt);
+        showToast("خلاصه سفارش در حافظه کپی شد.");
+      } catch (err) {}
     }
 
     function saveOrderToHistory(record) {
@@ -3249,11 +3280,6 @@
         closeReviewModal();
       }
     });
-
-    updateSpecialReviewBadge();
-      renderMedicinal();
-      renderSaviq();
-    }
 
     function updateSpecialReviewBadge() {
       const el = document.getElementById("rev-count-special-sharbat-razavi");
