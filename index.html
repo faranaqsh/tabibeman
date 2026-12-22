@@ -1501,17 +1501,20 @@
                         <div class="messenger-grid" style="grid-template-columns: repeat(3, 1fr);">
               <div class="msg-option active" data-msg="eitaa" onclick="selectMessenger('eitaa')">
                 <span class="msg-title-row"><svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity="0.18"/><path d="M12 4.5a7.5 7.5 0 1 0 3.3 14.24l2.2.63-.63-2.16A7.5 7.5 0 0 0 12 4.5zm0 2.2a5.3 5.3 0 0 1 2.75 9.83l-.45.27.2.74-.54-.15-.33.1A5.3 5.3 0 1 1 12 6.7z"/></svg><span>ایتا</span></span>
-                <span>ارسال فاکتور در چت</span>
+                <span>ارسال فاکتور در پیام‌رسان ایتا</span>
               </div>
               <div class="msg-option" data-msg="whatsapp" onclick="selectMessenger('whatsapp')">
                 <span class="msg-title-row"><svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity="0.18"/><path d="M12 5a7 7 0 0 0-6.1 10.4L5 19l3.7-1A7 7 0 1 0 12 5zm3.5 9.8c-.2.5-1.1 1-1.5 1-.4.1-.9.1-1.5-.1a7.4 7.4 0 0 1-3.3-2.9c-.5-.8-.7-1.5-.7-2 0-.5.3-1 .6-1.2.2-.2.5-.2.7-.2h.5c.2 0 .4 0 .5.4.2.4.6 1.5.7 1.6.1.1.1.3 0 .4-.1.2-.2.3-.3.4-.1.1-.3.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.6 1 1.9 1.1.2.1.4.1.5-.1.1-.2.5-.6.7-.8.1-.2.3-.2.5-.1.2.1 1.3.6 1.5.7.2.1.3.2.4.3.1.2.1.6-.1 1.1z"/></svg><span>واتساپ</span></span>
-                <span>ارسال مستقیم چت</span>
+                <span>ارسال فاکتور در پیام‌رسان واتساپ</span>
               </div>
               <div class="msg-option" data-msg="bale" onclick="selectMessenger('bale')">
                 <span class="msg-title-row"><svg class="msg-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6" opacity="0.18"/><path d="M7.5 12.2l2.9 2.9 6.1-6.2-1.5-1.5-4.6 4.7-1.4-1.4-1.5 1.5z"/></svg><span>بله</span></span>
-                <span>درخواست پول در چت</span>
+                <span>ارسال فاکتور در پیام‌رسان بله</span>
               </div>
             </div>
+            <p style="font-size:0.79rem; line-height:1.65; color:var(--ink-black); background:#fffdf7; border:1px dashed var(--gold-main); border-radius:9px; padding:8px 10px; margin-top:8px;">
+              <strong>راهنمای ارسال فاکتور:</strong> با کلیک روی هر پیام‌رسان (پس از تکمیل مشخصات بالا)، پیش‌فاکتور صادر و مستقیماً به آن پیام‌رسان هدایت می‌شوید. در <strong>ایتا</strong> و <strong>بله</strong> متن فاکتور به‌صورت خودکار کپی می‌شود؛ کافی است داخل چت گزینه <strong>پیست (Paste / جایگذاری)</strong> را بزنید و ارسال کنید. در <strong>واتساپ</strong> متن فاکتور مستقیماً در کادر پیام قرار می‌گیرد.
+            </p>
           </div>
           </div>
         </div>
@@ -1527,7 +1530,7 @@
         <div class="invoice-pre" id="invoiceText"></div>
         <div class="send-btns" id="sendButtonsWrap"></div>
         <p style="font-size:0.8rem; color:var(--ink-black); background:#fffdf7; border:1px dashed var(--gold-main); border-radius:9px; padding:8px 10px; margin-top:10px;">
-          <strong>راهنمای ارسال:</strong> با زدن دکمه پیام‌رسان انتخابی، متن فاکتور در حافظه کپی می‌شود و چت <code>@tebbaz_ir</code> باز می‌گردد؛ در کادر پیام گزینه <strong>پیست (Paste)</strong> را بزنید و ارسال کنید. در صورت نیاز با شماره <a href="tel:+989909761154" dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:800; color:var(--turquoise-dark); text-decoration:none;">+989909761154</a> تماس بگیرید.
+          <strong>راهنمای ارسال:</strong> با زدن دکمه پیام‌رسان انتخابی، متن فاکتور در حافظه کپی می‌شود و چت پیام‌رسان انتخابی (ایتا: <code>@tebbaz_ir</code> | بله: <code>@Tebbaz</code>) باز می‌گردد؛ در کادر پیام گزینه <strong>پیست (Paste / جایگذاری)</strong> را بزنید و ارسال کنید. در صورت نیاز با شماره <a href="tel:+989909761154" dir="ltr" style="font-family:Tahoma,sans-serif; font-weight:800; color:var(--turquoise-dark); text-decoration:none;">+989909761154</a> تماس بگیرید.
         </p>
         <div class="copy-toast" id="copyToast">متن سفارش به همراه راهنمای واریز در حافظه کپی شد.</div>
 
@@ -2937,10 +2940,14 @@
       document.querySelectorAll(".msg-option").forEach(el => {
         el.classList.toggle("active", el.dataset.msg === msg);
       });
+      const form = document.getElementById("orderForm");
+      if (form && Object.keys(cart).length > 0 && form.checkValidity()) {
+        handleOrderSubmit(null, true);
+      }
     }
 
-    function handleOrderSubmit(e) {
-      e.preventDefault();
+    function handleOrderSubmit(e, autoOpen = false) {
+      if (e) e.preventDefault();
       const entries = Object.entries(cart);
       if (entries.length === 0) {
         alert("لطفاً ابتدا حداقل یک محصول به سبد خرید اضافه کنید.");
@@ -3012,6 +3019,14 @@
       const invBox = document.getElementById("invoiceBox");
       invBox.classList.add("show");
       invBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      if (autoOpen) {
+        copyOrderText(true);
+        const targetLink = links[selectedMessenger];
+        if (targetLink) {
+          window.open(targetLink, "_blank", "noopener");
+        }
+      }
     }
 
     function showToast(msg) {
