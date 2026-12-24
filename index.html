@@ -2995,7 +2995,7 @@
 
       const encoded = encodeURIComponent(orderSummary);
       const waPhone = (STORE_CONFIG.whatsappPhone || STORE_CONFIG.contactPhoneIntl || "").replace(/[^0-9]/g, "");
-      const waTarget = `https://wa.me/${STORE_CONFIG.whatsappUsername}?text=${encoded}`;
+      const waTarget = waPhone ? `https://api.whatsapp.com/send?phone=${waPhone}&text=${encoded}` : `https://wa.me/${STORE_CONFIG.whatsappUsername}?text=${encoded}`;
       const links = {
         eitaa: `https://eitaa.com/${STORE_CONFIG.eitaaUsername}`,
         whatsapp: waTarget,
@@ -3019,9 +3019,9 @@
       document.getElementById("displayAccountHolder").textContent = STORE_CONFIG.accountHolder;
 
       const btnsHtml = [
-        `<button type="button" class="btn-messenger bg-eitaa" onclick="openMessengerWithInvoice('eitaa', '${links.eitaa}')">ارسال در ایتا (@Tebbaz)</button>`,
-        `<button type="button" class="btn-messenger bg-whatsapp" onclick="openMessengerWithInvoice('whatsapp', '${links.whatsapp}')">ارسال در واتساپ</button>`,
-        `<button type="button" class="btn-messenger bg-bale" onclick="openMessengerWithInvoice('bale', '${links.bale}')">ارسال در بله (@Tebbaz)</button>`,
+        `<a class="btn-messenger bg-eitaa" href="${links.eitaa}" target="_blank" rel="noopener noreferrer" onclick="prepareMessengerCopy(event, '${links.eitaa}')">ورود به ایتا (@Tebbaz)</a>`,
+        `<a class="btn-messenger bg-whatsapp" href="${links.whatsapp}" target="_blank" rel="noopener noreferrer" onclick="prepareMessengerCopy(event, '${links.whatsapp}')">ورود به واتساپ</a>`,
+        `<a class="btn-messenger bg-bale" href="${links.bale}" target="_blank" rel="noopener noreferrer" onclick="prepareMessengerCopy(event, '${links.bale}')">ورود به بله (@Tebbaz)</a>`,
         `<button type="button" class="btn-messenger bg-copy" onclick="copyOrderText(true)">کپی متن سفارش و راهنمای واریز</button>`
       ];
       const orderMap = { eitaa: 0, whatsapp: 1, bale: 2 };
@@ -3081,14 +3081,26 @@
       showToast("متن سفارش و راهنمای واریز کپی شد. در چت پیام‌رسان انتخابی گزینه پیست را بزنید و ارسال کنید.");
     }
 
+    function prepareMessengerCopy(e, url) {
+      const fullText = buildFullOrderCopyText(true);
+      copyTextNow(fullText);
+      showToast("متن فاکتور کپی شد؛ وارد پیام‌رسان شوید و پیست (Paste) کنید.");
+      if (navigator.userAgent && /Firefox/i.test(navigator.userAgent) && e) {
+        // Native <a target="_blank"> handles navigation reliably in user activation
+      }
+    }
+
     function openMessengerWithInvoice(msgKey, url) {
       const fullText = buildFullOrderCopyText(true);
       copyTextNow(fullText);
-      showToast("متن فاکتور کپی شد؛ در حال باز کردن پیام‌رسان...");
-      const win = window.open(url, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = url;
-      }
+      showToast("متن فاکتور کپی شد؛ وارد پیام‌رسان شوید و پیست (Paste) کنید.");
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
 
     function copySingleField(type) {
